@@ -14,8 +14,12 @@ export const STRINGS = {
     en: 'iOS Apps',
   },
   headerIntro: {
-    de: 'Sechs ruhige iOS-Apps. Privacy-first, für die Dauer gebaut.',
-    en: 'Six quiet iOS apps. Privacy-first, built to last.',
+    de: 'Neun ruhige iOS-Apps. Privacy-first, für die Dauer gebaut.',
+    en: 'Nine quiet iOS apps. Privacy-first, built to last.',
+  },
+  appPageLink: {
+    de: 'App-Seite öffnen',
+    en: 'Open app page',
   },
   storeButton: {
     de: 'Im App Store ansehen',

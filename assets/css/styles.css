@@ -312,6 +312,16 @@ body {
   color: var(--tile-muted);
 }
 
+.app-page-link {
+  display: inline-block;
+  margin-left: 16px;
+  font-size: 0.9rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--tile-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* --- Screenshot lightbox: zooms one screenshot above the modal --- */
 
 .lightbox-scrim {

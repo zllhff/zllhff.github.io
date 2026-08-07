@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { APPS } from '../assets/js/apps-data.js';
 
-const REQUIRED_IDS = ['faro', 'roll', 'kept', 'shin', 'vow', 'floe'];
+const REQUIRED_IDS = ['faro', 'floe', 'kept', 'marker', 'roll', 'shin', 'summa', 'till', 'vow'];
 
-test('APPS contains exactly the 6 expected apps, in order', () => {
+test('APPS contains exactly the 9 expected apps, alphabetically', () => {
   assert.deepEqual(APPS.map((a) => a.id), REQUIRED_IDS);
 });
 
@@ -19,11 +19,11 @@ test('every app has name, icon, tagline, philosophy, and benefit in both languag
   }
 });
 
-test('every app has 3 to 5 screenshots per language, matching de/en counts', () => {
+test('every app has 3 to 10 screenshots per language, matching de/en counts', () => {
   for (const app of APPS) {
     for (const lang of ['de', 'en']) {
       const n = app.screenshots[lang].length;
-      assert.ok(n >= 3 && n <= 5, `${app.id} ${lang} has ${n} screenshots (want 3 to 5)`);
+      assert.ok(n >= 3 && n <= 10, `${app.id} ${lang} has ${n} screenshots (want 3 to 10)`);
     }
     assert.equal(
       app.screenshots.de.length,
@@ -33,9 +33,11 @@ test('every app has 3 to 5 screenshots per language, matching de/en counts', () 
   }
 });
 
-test('vow and floe are the apps without a live store URL (not yet released)', () => {
-  const withoutStore = APPS.filter((a) => !a.storeUrl).map((a) => a.id);
-  assert.deepEqual(withoutStore, ['vow', 'floe']);
+test('every app is live: storeUrl points at the App Store, pageUrl at the app subdir', () => {
+  for (const app of APPS) {
+    assert.match(app.storeUrl, /^https:\/\/apps\.apple\.com\/app\/id\d+$/, `${app.id} storeUrl`);
+    assert.equal(app.pageUrl, `${app.id}/`, `${app.id} pageUrl`);
+  }
 });
 
 test('every app has exactly 3 features per language', () => {

@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://zllhff.github.io/roll/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
+  <meta property="og:title" content="Roll · Photo Cleaner & Curation" />
+  <meta property="og:description" content="Clear out blurry shots, bursts, and screenshots in minutes — entirely on your iPhone. Your photos never leave your phone." />
+  <meta property="og:url" content="https://zllhff.github.io/roll/" />
+  <meta property="og:image" content="https://zllhff.github.io/assets/og/roll.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Roll · Photo Cleaner & Curation" />
+  <meta name="twitter:description" content="Clear out blurry shots, bursts, and screenshots in minutes — entirely on your iPhone. Your photos never leave your phone." />
+  <meta name="twitter:image" content="https://zllhff.github.io/assets/og/roll.png" />
   <title>Roll — Photo Curation for iOS</title>
   <meta name="description" content="Roll is a photo curation tool for iOS — on-device, privacy-first. Sets, Smart Filters, Themed Collections, Quick Cleanup." />
   <style>
@@ -53,6 +66,32 @@
       color: var(--muted);
     }
     footer a { color: var(--muted); text-decoration: underline; }
+      .store-button {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #C6502D;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 0 8px;
+    }
+    .store-button:hover { opacity: 0.9; }
+    .shots {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 8px 0 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .shots img {
+      height: 380px;
+      width: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(127,127,127,0.25);
+      flex: 0 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -61,9 +100,19 @@
   <h1>Roll</h1>
   <p class="tagline">A photo curation tool for iOS. 100 % on-device. Your library, considered.</p>
 
+  <p><a class="store-button" href="https://apps.apple.com/app/id6772247083">Download on the App&nbsp;Store</a></p>
+
+  <div class="shots" aria-label="App Store screenshots">
+    <img src="/assets/screenshots/roll/en/1.jpg" alt="Roll screenshot 1" loading="lazy" />
+    <img src="/assets/screenshots/roll/en/2.jpg" alt="Roll screenshot 2" loading="lazy" />
+    <img src="/assets/screenshots/roll/en/3.jpg" alt="Roll screenshot 3" loading="lazy" />
+    <img src="/assets/screenshots/roll/en/4.jpg" alt="Roll screenshot 4" loading="lazy" />
+    <img src="/assets/screenshots/roll/en/5.jpg" alt="Roll screenshot 5" loading="lazy" />
+  </div>
+
   <p>Roll sorts the strong shots from the weaker ones and prepares them for curation — so tending your library takes minutes, not hours. Bursts, blurry frames, screenshots, themed collections, all surfaced as one-tap decisions. Your photos never leave your iPhone.</p>
 
-  <p>Designed in Germany. Solo-developed. Coming to the App Store.</p>
+  <p>Designed in Germany. Solo-developed.</p>
 
   <h2>Privacy Policy</h2>
   <ul class="link-list">

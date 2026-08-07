@@ -3,6 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="summa converts bank statement PDFs into clean, reconciled Excel or CSV files — entirely on your iPhone. No bank login, no cloud." />
+  <link rel="canonical" href="https://zllhff.github.io/summa/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
+  <meta property="og:title" content="summa · Bank Statement to Excel" />
+  <meta property="og:description" content="PDF statement in, clean reconciled Excel or CSV out — entirely on your iPhone. No bank login, no cloud." />
+  <meta property="og:url" content="https://zllhff.github.io/summa/" />
+  <meta property="og:image" content="https://zllhff.github.io/assets/og/summa.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="summa · Bank Statement to Excel" />
+  <meta name="twitter:description" content="PDF statement in, clean reconciled Excel or CSV out — entirely on your iPhone. No bank login, no cloud." />
+  <meta name="twitter:image" content="https://zllhff.github.io/assets/og/summa.png" />
   <title>summa — Bank Statement Converter</title>
   <style>
     :root {
@@ -40,12 +54,49 @@
     .links a span { color: var(--muted); }
     footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
     footer a { color: var(--teal); }
+      .store-button {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #216687;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 0 8px;
+    }
+    .store-button:hover { opacity: 0.9; }
+    .shots {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 8px 0 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .shots img {
+      height: 380px;
+      width: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(127,127,127,0.25);
+      flex: 0 0 auto;
+    }
   </style>
 </head>
 <body>
   <a class="back" href="../index.html">← All apps</a>
   <h1 class="wordmark">summa</h1>
   <p class="tag">Bank statements into clean spreadsheets.</p>
+
+  <p><a class="store-button" href="https://apps.apple.com/app/id6789972796">Download on the App&nbsp;Store</a></p>
+
+  <div class="shots" aria-label="App Store screenshots">
+    <img src="/assets/screenshots/summa/en/1.jpg" alt="summa screenshot 1" loading="lazy" />
+    <img src="/assets/screenshots/summa/en/2.jpg" alt="summa screenshot 2" loading="lazy" />
+    <img src="/assets/screenshots/summa/en/3.jpg" alt="summa screenshot 3" loading="lazy" />
+    <img src="/assets/screenshots/summa/en/4.jpg" alt="summa screenshot 4" loading="lazy" />
+    <img src="/assets/screenshots/summa/en/5.jpg" alt="summa screenshot 5" loading="lazy" />
+    <img src="/assets/screenshots/summa/en/6.jpg" alt="summa screenshot 6" loading="lazy" />
+  </div>
   <p class="sub">Import a PDF bank statement and summa turns it into a clean Excel or CSV file —
   reconciled, categorised, ready for taxes and bookkeeping. Everything is read on your iPhone;
   your statements never leave your device. No bank login, no account, no cloud.</p>

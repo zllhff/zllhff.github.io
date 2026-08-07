@@ -111,6 +111,15 @@ function buildModalContent(app) {
   }
 
   modal.append(closeButton, header, philosophyEl, benefitEl, featuresEl, shotsWrap, cta);
+
+  if (app.pageUrl) {
+    const pageLink = document.createElement('a');
+    pageLink.className = 'app-page-link';
+    pageLink.href = `/${app.pageUrl}`;
+    pageLink.textContent = `${pick(STRINGS.appPageLink, currentLang)} →`;
+    modal.appendChild(pageLink);
+  }
+
   return modal;
 }
 
@@ -118,6 +127,9 @@ function openModal(appId) {
   const app = APPS.find((a) => a.id === appId);
   if (!app) return;
   openAppId = appId;
+  if (window.location.hash !== `#${appId}`) {
+    history.replaceState(null, '', `#${appId}`);
+  }
 
   modalEl = document.createElement('div');
   modalEl.className = 'modal-scrim';
@@ -136,6 +148,9 @@ function closeModal() {
   modalEl = null;
   openAppId = null;
   document.body.style.overflow = '';
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname);
+  }
 }
 
 function openLightbox(src, app) {
@@ -190,3 +205,8 @@ document.addEventListener('keydown', (event) => {
 });
 
 render();
+
+const initialHash = window.location.hash.slice(1);
+if (initialHash && APPS.some((a) => a.id === initialHash)) {
+  openModal(initialHash);
+}
