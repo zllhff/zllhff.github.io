@@ -99,24 +99,7 @@ Wenn eine URL 404 zurückgibt → potentielles Apple-Reject unter Guideline 1.5 
 
 ## Landing-Page-Template (`<app>/index.html`)
 
-Pflicht-Komponenten in dieser Reihenfolge:
-
-1. **Back-Link** `← All apps` zum Root (`href="/"`)
-2. **App-Wordmark** als Heading im eigenen Brand-Style
-3. **Tagline** (eine Zeile, was die App ist) — sollte sich mit dem App Store-Subtitle decken oder kompatibel sein
-4. **Kurzer Beschreibungs-Absatz** in der App-Brand-Voice — 2–3 Sätze max
-5. **Legal-Section** mit Links zu:
-   - Privacy Policy (alle Locales falls App lokalisiert ist)
-   - Impressum / Imprint
-   - Optional: Apple Standard EULA Link `https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`
-6. **Support & Contact-Section** mit `mailto:ahoi@sent.com`
-7. **Footer** mit `© <Jahr> Jan Zellerhoff · Dortmund, Germany · <a href="impressum.html">Impressum</a>`
-
-**Style-Constraint:** brand-coherent, max 720px Content-Width, system-font-stack, kein Tracking-Code.
-
-**Vorlagen:**
-- Formal-elegant: [roll/index.html](roll/index.html)
-- Warm-quiet: [shin/index.html](shin/index.html)
+Pflicht-Komponenten, Style-Constraint und Vorlagen-Verweise: Skill `zllhff-app-page`.
 
 ---
 
@@ -190,8 +173,3 @@ Falls die App definitiv obsolet ist (z.B. Bundle-ID nie wieder genutzt): erst na
 - **Skill „obsidian-workflow":** Jan's Vault-Regelwerk für die Obsidian-Seite
 - **Skill „asc-submission-health":** ASC-Validierungs-Workflow vor Submit
 
----
-
-## Changelog dieser Datei
-
-- **2026-05-28** — Erstanlage. Reflektiert die Restructure von heute (Root als App-Gallery, per-App-Subpages mit Landing). Conventions, Workflows, Anti-Patterns dokumentiert. Email-Konvention `ahoi@sent.com` zentral festgehalten.
