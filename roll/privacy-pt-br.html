@@ -6,11 +6,19 @@
   <title>Roll — Política de Privacidade</title>
   <style>
     :root {
-      --sienna: #C6502D;
-      --bg: #FAF7F2;
-      --fg: #1F1B17;
-      --muted: #6B6359;
-      --border: #E6DFD3;
+      --sienna: #FF5B03;
+      --bg: #FFFFFF;
+      --fg: #0A0A0A;
+      --muted: #6E6E6E;
+      --border: #E8E8E8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0A0A0A;
+        --fg: #F5F5F5;
+        --muted: #9A9A9A;
+        --border: #232323;
+      }
     }
     * { box-sizing: border-box; }
     body {
@@ -26,7 +34,7 @@
     h2 { font-size: 22px; margin: 32px 0 8px; letter-spacing: -0.1px; }
     h3 { font-size: 17px; margin: 20px 0 6px; }
     p, li { font-size: 16px; color: var(--fg); }
-    a { color: var(--sienna); }
+    a { color: var(--fg); text-decoration-color: #A0A0A0; text-underline-offset: 3px; }
     .meta { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
     .pill {
       display: inline-block; padding: 4px 10px; border-radius: 999px;

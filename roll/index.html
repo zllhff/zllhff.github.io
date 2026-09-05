@@ -6,116 +6,201 @@
   <link rel="canonical" href="https://zllhff.github.io/roll/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
-  <meta property="og:title" content="Roll · Photo Cleaner & Curation" />
-  <meta property="og:description" content="Clear out blurry shots, bursts, and screenshots in minutes — entirely on your iPhone. Your photos never leave your phone." />
+  <meta property="og:title" content="Roll — Photo Curation for iOS" />
+  <meta property="og:description" content="Roll finds the near-duplicates, the blurry frames and the screenshots that outlived their purpose, and lays them out one stack at a time. It picks the strongest shot and tells you why. Entirely on your iPhone." />
   <meta property="og:url" content="https://zllhff.github.io/roll/" />
   <meta property="og:image" content="https://zllhff.github.io/assets/og/roll.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Roll — your photo library, finally manageable." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Roll · Photo Cleaner & Curation" />
-  <meta name="twitter:description" content="Clear out blurry shots, bursts, and screenshots in minutes — entirely on your iPhone. Your photos never leave your phone." />
+  <meta name="twitter:title" content="Roll — Photo Curation for iOS" />
+  <meta name="twitter:description" content="Roll groups your near-identical shots, picks the strongest one and tells you why. Entirely on your iPhone." />
   <meta name="twitter:image" content="https://zllhff.github.io/assets/og/roll.png" />
+  <meta name="twitter:image:alt" content="Roll — your photo library, finally manageable." />
   <title>Roll — Photo Curation for iOS</title>
-  <meta name="description" content="Roll is a photo curation tool for iOS — on-device, privacy-first. Sets, Smart Filters, Themed Collections, Quick Cleanup." />
+  <meta name="description" content="Roll is a photo curation app for iOS. It groups near-identical shots, proposes the strongest frame and explains the choice. On-device, one-time purchase." />
+  <link rel="icon" href="/assets/icons/roll.png" />
   <style>
+    /*
+      Roll's own design system ("Signal"): surfaces are white or near-black,
+      everything structural is monochrome, and exactly one accent — signal
+      orange — appears only where there is something to do. Photographs are
+      the other source of colour. Radii are a strict trio: 2 on imagery,
+      16 on cards, full capsules on anything action-shaped.
+    */
     :root {
-      --sienna: #C6502D;
-      --bg: #FAF7F2;
-      --fg: #1F1B17;
-      --muted: #6B6359;
-      --border: #E6DFD3;
+      --accent:    #FF5B03;
+      --bg:        #FFFFFF;
+      --surface:   #F5F5F5;
+      --ink:       #0A0A0A;
+      --secondary: #6E6E6E;
+      --tertiary:  #A0A0A0;
+      --hairline:  #E8E8E8;
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #0A0A0A;
+        --surface:   #161616;
+        --ink:       #F5F5F5;
+        --secondary: #9A9A9A;
+        --tertiary:  #6E6E6E;
+        --hairline:  #232323;
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-      max-width: 720px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 32px 24px 64px;
+      padding: 56px 24px 72px;
       background: var(--bg);
-      color: var(--fg);
+      color: var(--ink);
       line-height: 1.55;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
     }
-    h1 { font-size: 40px; letter-spacing: -0.5px; margin: 0 0 12px; }
-    h2 { font-size: 22px; margin: 48px 0 12px; letter-spacing: -0.1px; }
-    p, li { font-size: 16px; color: var(--fg); }
-    a { color: var(--sienna); }
-    .tagline { font-size: 19px; color: var(--muted); margin: 0 0 32px; }
-    .pill {
+
+    .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .mark img { width: 64px; height: 64px; border-radius: 15px; display: block; }
+    .mark .name { font-size: 26px; font-weight: 600; letter-spacing: -0.4px; }
+
+    /* Two-tone headline: same size, hierarchy through value alone. */
+    h1 {
+      font-size: clamp(34px, 7vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -1px;
+      font-weight: 600;
+      margin: 0 0 28px;
+    }
+    h1 .quiet { color: var(--secondary); }
+
+    .lede { font-size: 19px; color: var(--secondary); margin: 0 0 32px; max-width: 34em; }
+
+    .cta {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 13px 26px;
       border-radius: 999px;
-      background: rgba(198, 80, 45, 0.10);
-      color: var(--sienna);
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 16px;
-    }
-    .divider { height: 1px; background: var(--border); margin: 48px 0; }
-    .lang { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 6px; }
-    .link-list { list-style: none; padding-left: 0; }
-    .link-list li { margin-bottom: 10px; font-size: 16px; }
-    .link-list .lang { display: inline-block; width: 36px; }
-    footer {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-      color: var(--muted);
-    }
-    footer a { color: var(--muted); text-decoration: underline; }
-      .store-button {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 999px;
-      background: #C6502D;
+      background: var(--accent);
       color: #fff;
       font-size: 16px;
       font-weight: 600;
       text-decoration: none;
-      margin: 0 0 8px;
+      transition: opacity .15s ease;
     }
-    .store-button:hover { opacity: 0.9; }
+    .cta:hover { opacity: .88; }
+    .meta { font-size: 14px; color: var(--tertiary); margin: 14px 0 0; }
+
     .shots {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       overflow-x: auto;
-      padding: 8px 0 16px;
+      margin: 56px -24px 8px;
+      padding: 0 24px 12px;
+      scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
     .shots img {
-      height: 380px;
+      height: 460px;
       width: auto;
-      border-radius: 16px;
-      border: 1px solid rgba(127,127,127,0.25);
+      border-radius: 2px;               /* images stay sharp-edged */
+      border: 1px solid var(--hairline);
       flex: 0 0 auto;
+      scroll-snap-align: start;
     }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 56px 0 16px;
+    }
+
+    .rows { border-top: 1px solid var(--hairline); }
+    .row { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
+    .row h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.2px; }
+    .row p { margin: 0; color: var(--secondary); font-size: 16px; }
+
+    p { margin: 0 0 16px; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tertiary); }
+    a:hover { text-decoration-color: var(--ink); }
+
+    ul.links { list-style: none; padding: 0; margin: 0; }
+    ul.links li { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 16px; }
+    ul.links .lang {
+      display: inline-block;
+      width: 34px;
+      font-size: 12px;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14px;
+      color: var(--tertiary);
+    }
+    footer a { color: var(--tertiary); }
   </style>
 </head>
 <body>
 
-  <span class="pill">Roll · Photo Curation</span>
-  <h1>Roll</h1>
-  <p class="tagline">A photo curation tool for iOS. 100 % on-device. Your library, considered.</p>
-
-  <p><a class="store-button" href="https://apps.apple.com/app/id6772247083">Download on the App&nbsp;Store</a></p>
-
-  <div class="shots" aria-label="App Store screenshots">
-    <img src="/assets/screenshots/roll/en/1.jpg" alt="Roll screenshot 1" loading="lazy" />
-    <img src="/assets/screenshots/roll/en/2.jpg" alt="Roll screenshot 2" loading="lazy" />
-    <img src="/assets/screenshots/roll/en/3.jpg" alt="Roll screenshot 3" loading="lazy" />
-    <img src="/assets/screenshots/roll/en/4.jpg" alt="Roll screenshot 4" loading="lazy" />
-    <img src="/assets/screenshots/roll/en/5.jpg" alt="Roll screenshot 5" loading="lazy" />
+  <div class="mark">
+    <img src="/assets/icons/roll.png" alt="" width="64" height="64" />
+    <span class="name">Roll</span>
   </div>
 
-  <p>Roll sorts the strong shots from the weaker ones and prepares them for curation — so tending your library takes minutes, not hours. Bursts, blurry frames, screenshots, themed collections, all surfaced as one-tap decisions. Your photos never leave your iPhone.</p>
+  <h1>Your photo library.<br /><span class="quiet">Finally manageable.</span></h1>
 
-  <p>Designed in Germany. Solo-developed.</p>
+  <p class="lede">
+    You shot the same moment eight times and kept all of it. Roll finds those
+    stacks, proposes the strongest frame, and tells you why it chose that one.
+    You decide. Nothing is deleted without you.
+  </p>
 
-  <h2>Privacy Policy</h2>
-  <ul class="link-list">
+  <p><a class="cta" href="https://apps.apple.com/app/id6772247083">Download on the App&nbsp;Store</a></p>
+  <p class="meta">iPhone · iOS&nbsp;26 · one-time purchase, no subscription</p>
+
+  <div class="shots" aria-label="Roll on iPhone">
+    <img src="/assets/screenshots/roll/en/1.jpg" alt="The queue: stacks of similar photos, newest first." loading="lazy" width="660" height="1434" />
+    <img src="/assets/screenshots/roll/en/2.jpg" alt="Series, screenshots and weak shots, grouped." loading="lazy" width="660" height="1434" />
+    <img src="/assets/screenshots/roll/en/3.jpg" alt="A burst laid out, with Roll's pick marked and explained." loading="lazy" width="660" height="1434" />
+    <img src="/assets/screenshots/roll/en/4.jpg" alt="Full-screen viewer: keep or let go." loading="lazy" width="660" height="1434" />
+  </div>
+
+  <h2>What it does</h2>
+  <div class="rows">
+    <div class="row">
+      <h3>Groups what belongs together</h3>
+      <p>Burst sequences, near-identical retakes, screenshots that outlived their purpose, blurry or badly exposed frames — each becomes one stack, not a hundred separate decisions.</p>
+    </div>
+    <div class="row">
+      <h3>Picks a favourite, and says why</h3>
+      <p>Sharper focus, eyes open, better exposure. Roll marks the frame it would keep and names the reason. When the shots are genuinely equal, it says so instead of guessing.</p>
+    </div>
+    <div class="row">
+      <h3>Never deletes on its own</h3>
+      <p>Favourites and photos in albums are protected and can't be let go. Everything else waits for your tap — and goes to Recently Deleted, where iOS keeps it for 30 days.</p>
+    </div>
+    <div class="row">
+      <h3>Stays on your iPhone</h3>
+      <p>The analysis runs on the device, using Apple's own vision framework. Your photos are never uploaded, never sent to a server, never seen by anyone but you.</p>
+    </div>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>
+    Photo processing happens on your iPhone. Roll connects to the network for
+    exactly two things: purchases, and Apple's install attribution. Neither one
+    involves your photos.
+  </p>
+  <ul class="links">
     <li><span class="lang">EN</span> <a href="privacy.html">Privacy Policy</a></li>
     <li><span class="lang">DE</span> <a href="privacy-de.html">Datenschutzerklärung</a></li>
     <li><span class="lang">ES</span> <a href="privacy-es.html">Política de Privacidad</a></li>
@@ -123,17 +208,17 @@
   </ul>
 
   <h2>Legal</h2>
-  <ul class="link-list">
+  <ul class="links">
     <li><a href="impressum.html">Impressum / Imprint</a></li>
     <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a></li>
   </ul>
 
-  <h2>Support &amp; Contact</h2>
-  <p>For privacy questions, support requests, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <h2>Support</h2>
+  <p>Questions, bug reports, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <p>Made in Dortmund, Germany. Built by one person.</p>
 
   <footer>
-    © 2026 Jan Zellerhoff · Dortmund, Germany ·
-    <a href="impressum.html">Impressum</a>
+    © 2026 Jan Zellerhoff · Dortmund, Germany · <a href="impressum.html">Impressum</a>
   </footer>
 
 </body>
