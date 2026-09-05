@@ -37,6 +37,8 @@
       --secondary: #6E6E6E;
       --tertiary:  #A0A0A0;
       --hairline:  #E8E8E8;
+      --bezel:     #DCDCDC;
+      --bezel-edge: rgba(0,0,0,.14);
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -46,6 +48,8 @@
         --secondary: #9A9A9A;
         --tertiary:  #6E6E6E;
         --hairline:  #232323;
+        --bezel:     #2A2A2A;
+        --bezel-edge: rgba(255,255,255,.14);
       }
     }
 
@@ -102,14 +106,30 @@
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
-    .shots img {
-      height: 460px;
-      width: auto;
-      border-radius: 2px;               /* images stay sharp-edged */
-      border: 1px solid var(--hairline);
+    /*
+      A device outline, drawn rather than photographed — it scales, it costs
+      no bytes, and it inverts correctly in dark mode. The screenshots carry
+      their own status bar, so the frame only has to supply the bezel.
+    */
+    .device {
       flex: 0 0 auto;
       scroll-snap-align: start;
+      padding: 7px;
+      border-radius: 44px;
+      background: var(--bezel);
+      box-shadow: 0 0 0 1px var(--bezel-edge) inset;
     }
+    .device img {
+      display: block;
+      height: 446px;
+      width: auto;
+      border-radius: 37px;
+      background: var(--surface);
+    }
+    /*
+      No Dynamic Island is drawn here: the screenshots already contain one,
+      and adding a second stacked two pills on top of each other.
+    */
 
     h2 {
       font-size: 15px;
@@ -168,10 +188,10 @@
   <p class="meta">iPhone · iOS&nbsp;26 · one-time purchase, no subscription</p>
 
   <div class="shots" aria-label="Roll on iPhone">
-    <img src="/assets/screenshots/roll/en/1.jpg" alt="The queue: stacks of similar photos, newest first." loading="lazy" width="660" height="1434" />
-    <img src="/assets/screenshots/roll/en/2.jpg" alt="Series, screenshots and weak shots, grouped." loading="lazy" width="660" height="1434" />
-    <img src="/assets/screenshots/roll/en/3.jpg" alt="A burst laid out, with Roll's pick marked and explained." loading="lazy" width="660" height="1434" />
-    <img src="/assets/screenshots/roll/en/4.jpg" alt="Full-screen viewer: keep or let go." loading="lazy" width="660" height="1434" />
+    <div class="device"><img src="/assets/screenshots/roll/en/1.jpg" alt="The queue: stacks of similar photos, newest first." loading="lazy" width="660" height="1434" /></div>
+    <div class="device"><img src="/assets/screenshots/roll/en/2.jpg" alt="Series, screenshots and weak shots, grouped." loading="lazy" width="660" height="1434" /></div>
+    <div class="device"><img src="/assets/screenshots/roll/en/3.jpg" alt="A burst laid out, with Roll's pick marked and explained." loading="lazy" width="660" height="1434" /></div>
+    <div class="device"><img src="/assets/screenshots/roll/en/4.jpg" alt="Full-screen viewer: keep or let go." loading="lazy" width="660" height="1434" /></div>
   </div>
 
   <h2>What it does</h2>
