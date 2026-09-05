@@ -8,7 +8,12 @@
   <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
   <meta property="og:title" content="Roll — Photo Curation for iOS" />
   <meta property="og:description" content="The good photo is hiding between ten that look almost the same. Deleting the wrong one feels worse than keeping all ten, so you keep all ten. Roll picks the keeper and tells you why." />
-  <meta property="og:url" content="https://zllhff.github.io/roll/" />
+  <!--
+    Deliberately no og:url. X keys its card cache on it, which means every
+    ?v= variant folds back onto the card it already cached for /roll/ and
+    a corrected image never appears. rel=canonical below still tells search
+    engines which URL is the real one; it does not feed the card.
+  -->
   <meta property="og:image" content="https://zllhff.github.io/assets/og/roll-v2.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
