@@ -268,8 +268,8 @@ export const APPS = [
       en: "Roll believes tidying thousands of photos shouldn't take hours of scrolling, and shouldn't need a cloud service that sees your private pictures. Sorting happens entirely on your iPhone, one clear decision at a time.",
     },
     benefit: {
-      de: 'Roll gruppiert fast identische Aufnahmen zu Stapeln, schlägt das stärkste Bild vor und sagt dir, warum. Du entscheidest — gelöscht wird nichts ohne dich.',
-      en: 'Roll groups near-identical shots into stacks, proposes the strongest frame and tells you why it chose it. You decide — nothing is deleted without you.',
+      de: 'Das gute Foto steckt zwischen zehn, die fast gleich aussehen — und das falsche zu löschen fühlt sich schlimmer an, als alle zu behalten. Roll sucht das eine heraus und sagt dir warum. Du sagst ja oder nein.',
+      en: 'The good shot sits between ten that look almost the same, and deleting the wrong one feels worse than keeping all ten. Roll picks the keeper and tells you why. You say yes or no.',
     },
     features: {
       de: [
