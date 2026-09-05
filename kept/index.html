@@ -6,137 +6,279 @@
   <link rel="canonical" href="https://zllhff.github.io/kept/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
-  <meta property="og:title" content="kept · Document Organizer & Scanner" />
+  <meta property="og:title" content="kept · Document Organizer &amp; Scanner" />
   <meta property="og:description" content="Scan, sign, and organize passports, receipts, and contracts. Apple Intelligence names every scan. Private, on-device, buy once." />
   <meta property="og:url" content="https://zllhff.github.io/kept/" />
   <meta property="og:image" content="https://zllhff.github.io/assets/og/kept.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="kept — your important documents, kept." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="kept · Document Organizer & Scanner" />
+  <meta name="twitter:title" content="kept · Document Organizer &amp; Scanner" />
   <meta name="twitter:description" content="Scan, sign, and organize passports, receipts, and contracts. Apple Intelligence names every scan. Private, on-device, buy once." />
   <meta name="twitter:image" content="https://zllhff.github.io/assets/og/kept.png" />
-  <title>kept — Your important documents, kept.</title>
-  <meta name="description" content="kept is a privacy-first iOS document organizer. Scan, sign, organize — on-device. One-time purchase, Family Sharing included." />
+  <meta name="twitter:image:alt" content="kept — your important documents, kept." />
+  <title>kept — Document Organizer &amp; Scanner for iPhone</title>
+  <meta name="description" content="kept is a privacy-first document organizer for iPhone and iPad. Scan papers, have them named automatically, search the text inside them, and see what needs paying or renewing. On-device, one-time purchase." />
+  <meta name="apple-itunes-app" content="app-id=6777199188" />
+  <link rel="icon" href="/assets/icons/kept.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "kept · Document Organizer & Scanner",
+    "description": "kept is a privacy-first document organizer for iPhone and iPad. Scan papers, have them named automatically, search the text inside them, and see what needs paying or renewing. On-device, one-time purchase.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "iOS 26.0 or later",
+    "url": "https://zllhff.github.io/kept/",
+    "installUrl": "https://apps.apple.com/app/id6777199188",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "category": "Free download with in-app purchase"
+    },
+    "author": { "@type": "Person", "name": "Jan Zellerhoff", "url": "https://zllhff.github.io/" },
+    "publisher": { "@type": "Person", "name": "Jan Zellerhoff" },
+    "image": "https://zllhff.github.io/assets/og/kept.png"
+  }
+  </script>
   <style>
+    /*
+      kept's surface language: a warm sage ground, white cards, and a single
+      muted green that only appears on things you can act on. The wordmark is
+      always lowercase and heavy, per the app's own brand rule.
+    */
     :root {
-      --sage: #6B8F71;
-      --bg: #FAF7F2;
-      --fg: #1F1B17;
-      --muted: #6B6359;
-      --border: #E6DFD3;
+      --accent:    #4F6D55;
+      --bg:        #EEF1EC;
+      --surface:   #FFFFFF;
+      --ink:       #23281F;
+      --secondary: #5D6B58;
+      --tertiary:  #8A9585;
+      --hairline:  #DDE3DA;
+      --bezel:     #D6DCD2;
+      --bezel-edge: rgba(0,0,0,.12);
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent:    #7FA487;
+        --bg:        #14170F;
+        --surface:   #1B1F18;
+        --ink:       #E9EEE4;
+        --secondary: #A3AE9C;
+        --tertiary:  #74806E;
+        --hairline:  #262B22;
+        --bezel:     #2C312A;
+        --bezel-edge: rgba(255,255,255,.12);
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-      max-width: 720px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 32px 24px 64px;
+      padding: 56px 24px 72px;
       background: var(--bg);
-      color: var(--fg);
+      color: var(--ink);
       line-height: 1.55;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
     }
-    h1 { font-size: 40px; letter-spacing: -0.5px; margin: 0 0 12px; font-weight: 800; }
-    h2 { font-size: 22px; margin: 48px 0 12px; letter-spacing: -0.1px; }
-    p, li { font-size: 16px; color: var(--fg); }
-    a { color: var(--sage); }
-    .tagline { font-size: 19px; color: var(--muted); margin: 0 0 32px; }
-    .pill {
+
+    .back { font-size: 14px; color: var(--tertiary); text-decoration: none; display: inline-block; margin-bottom: 32px; }
+    .back:hover { color: var(--ink); }
+
+    .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .mark img { width: 64px; height: 64px; border-radius: 15px; display: block; }
+    /* Brand rule: the wordmark is lowercase, heavy, tightly tracked. */
+    .mark .name { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -1px;
+      font-weight: 700;
+      margin: 0 0 28px;
+    }
+    h1 .quiet { color: var(--secondary); }
+
+    .lede { font-size: 19px; color: var(--secondary); margin: 0 0 32px; max-width: 34em; }
+
+    .cta {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 13px 26px;
       border-radius: 999px;
-      background: rgba(107, 143, 113, 0.10);
-      color: var(--sage);
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 16px;
-    }
-    .divider { height: 1px; background: var(--border); margin: 48px 0; }
-    .lang { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 6px; }
-    .link-list { list-style: none; padding-left: 0; }
-    .link-list li { margin-bottom: 10px; font-size: 16px; }
-    .link-list .lang { display: inline-block; width: 36px; }
-    footer {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-      color: var(--muted);
-    }
-    footer a { color: var(--muted); text-decoration: underline; }
-      .store-button {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 999px;
-      background: #6B8F71;
+      background: var(--accent);
       color: #fff;
       font-size: 16px;
       font-weight: 600;
       text-decoration: none;
-      margin: 0 0 8px;
+      transition: opacity .15s ease;
     }
-    .store-button:hover { opacity: 0.9; }
+    .cta:hover { opacity: .88; }
+    .meta { font-size: 14px; color: var(--tertiary); margin: 14px 0 0; }
+
     .shots {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       overflow-x: auto;
-      padding: 8px 0 16px;
+      margin: 56px -24px 8px;
+      padding: 0 24px 12px;
+      scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
-    .shots img {
-      height: 380px;
-      width: auto;
-      border-radius: 16px;
-      border: 1px solid rgba(127,127,127,0.25);
+    /*
+      Drawn device outline rather than a photographed mockup: it scales, costs
+      no bytes and inverts correctly in dark mode. The captures already carry
+      their own status bar and Dynamic Island, so the frame supplies only the
+      bezel — drawing a second island would stack two pills.
+    */
+    .device {
       flex: 0 0 auto;
+      scroll-snap-align: start;
+      padding: 7px;
+      border-radius: 44px;
+      background: var(--bezel);
+      box-shadow: 0 0 0 1px var(--bezel-edge) inset;
     }
+    .device img {
+      display: block;
+      height: 446px;
+      width: auto;
+      border-radius: 37px;
+      background: var(--surface);
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 56px 0 16px;
+    }
+
+    .rows { border-top: 1px solid var(--hairline); }
+    .row { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
+    .row h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.2px; }
+    .row p { margin: 0; color: var(--secondary); font-size: 16px; }
+
+    p { margin: 0 0 16px; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tertiary); }
+    a:hover { text-decoration-color: var(--ink); }
+
+    ul.links { list-style: none; padding: 0; margin: 0; }
+    ul.links li { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 16px; }
+    ul.links .lang {
+      display: inline-block;
+      width: 34px;
+      font-size: 12px;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14px;
+      color: var(--tertiary);
+    }
+    footer a { color: var(--tertiary); }
   </style>
 </head>
 <body>
 
-  <span class="pill">kept · Documents, organized</span>
-  <h1>kept</h1>
-  <p class="tagline">A quiet place for your papers. Privacy-first iOS document organizer. Buy once. Your family gets it.</p>
+  <a class="back" href="/">← All apps</a>
 
-  <p><a class="store-button" href="https://apps.apple.com/app/id6777199188">Download on the App&nbsp;Store</a></p>
-
-  <div class="shots" aria-label="App Store screenshots">
-    <img src="/assets/screenshots/kept/en/1.jpg" alt="kept screenshot 1" loading="lazy" />
-    <img src="/assets/screenshots/kept/en/2.jpg" alt="kept screenshot 2" loading="lazy" />
-    <img src="/assets/screenshots/kept/en/3.jpg" alt="kept screenshot 3" loading="lazy" />
-    <img src="/assets/screenshots/kept/en/4.jpg" alt="kept screenshot 4" loading="lazy" />
-    <img src="/assets/screenshots/kept/en/5.jpg" alt="kept screenshot 5" loading="lazy" />
-    <img src="/assets/screenshots/kept/en/6.jpg" alt="kept screenshot 6" loading="lazy" />
-    <img src="/assets/screenshots/kept/en/7.jpg" alt="kept screenshot 7" loading="lazy" />
-    <img src="/assets/screenshots/kept/en/8.jpg" alt="kept screenshot 8" loading="lazy" />
+  <div class="mark">
+    <img src="/assets/icons/kept.png" alt="" width="64" height="64" />
+    <span class="name">kept</span>
   </div>
 
-  <p>kept scans, signs, and organizes your important documents — on your iPhone by default, and on all your devices with optional iCloud sync. Apple Intelligence names every scan; Smart Stacks groups passports, receipts and contracts for you. Cancellation letters in DIN 5008 format. No account. No subscription. No server you don't control.</p>
+  <h1>Every paper you own.<br /><span class="quiet">Findable in seconds.</span></h1>
 
-  <p>Designed in Germany. Solo-developed.</p>
+  <p class="lede">
+    The passport is in a drawer somewhere. The insurance policy is in an email
+    from two years ago. The lease is a photo of a photo. You know you have all
+    of it. You just can't find any of it when it matters.
+  </p>
+  <p class="lede">
+    kept puts every document in one place on your iPhone, names each one for
+    you, and finds it by the text written inside it. Nothing is uploaded.
+    Nothing is read by a server.
+  </p>
 
-  <h2>Privacy Policy</h2>
-  <ul class="link-list">
+  <p><a class="cta" href="https://apps.apple.com/app/id6777199188">Download on the App&nbsp;Store</a></p>
+  <p class="meta">iPhone and iPad · iOS&nbsp;26 · one-time purchase, no subscription · Family Sharing</p>
+
+  <div class="shots" aria-label="kept on iPhone">
+    <div class="device"><img src="/assets/shots/kept/1-library.jpg" alt="The library: every document as a card, with a banner showing how many need attention." loading="lazy" width="660" height="1434" /></div>
+    <div class="device"><img src="/assets/shots/kept/2-search.jpg" alt="Searching for &quot;insurance&quot; surfaces the car and home policies with their amounts." loading="lazy" width="660" height="1434" /></div>
+    <div class="device"><img src="/assets/shots/kept/3-space.jpg" alt="A space called Berlin Apartment, holding only the four documents that belong to that flat." loading="lazy" width="660" height="1434" /></div>
+    <div class="device"><img src="/assets/shots/kept/4-cancel.jpg" alt="A cancellation letter drafted from the contract, with recipient, notice period and date pre-filled." loading="lazy" width="660" height="1434" /></div>
+  </div>
+
+  <h2>What it does</h2>
+  <div class="rows">
+    <div class="row">
+      <h3>Scans that name themselves</h3>
+      <p>Point the camera at a contract and kept crops it, reads it, and files it under a name you would have typed yourself. Apple Intelligence does the reading, on the device.</p>
+    </div>
+    <div class="row">
+      <h3>Search what is inside, not just the title</h3>
+      <p>Type "insurance" and the policy, the invoice and the renewal notice all come back, because kept searches the text within each document rather than its filename.</p>
+    </div>
+    <div class="row">
+      <h3>Related papers stay together</h3>
+      <p>The policy, its renewal and last year's invoice become a single stack instead of three loose cards. Spaces go one level further and keep the flat you rent apart from the house you own.</p>
+    </div>
+    <div class="row">
+      <h3>Papers that say what is due</h3>
+      <p>Bills to pay, contracts to renew, IDs about to expire. kept pulls the dates out of the documents themselves and keeps a running count of what still needs you.</p>
+    </div>
+    <div class="row">
+      <h3>Cancellation letters, already written</h3>
+      <p>Recipient, contract number, notice period and the correct termination date are lifted straight from the contract into a finished letter. You check it and send it yourself.</p>
+    </div>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>
+    Your documents are stored on your device, in the app's own container.
+    Scanning, naming and text recognition all happen there too. kept has no
+    account to create, no server to sign in to, and no analytics of any kind.
+  </p>
+  <ul class="links">
     <li><span class="lang">EN</span> <a href="privacy.html">Privacy Policy</a></li>
     <li><span class="lang">DE</span> <a href="privacy-de.html">Datenschutzerklärung</a></li>
     <li><span class="lang">ES</span> <a href="privacy-es.html">Política de Privacidad</a></li>
     <li><span class="lang">FR</span> <a href="privacy-fr.html">Politique de confidentialité</a></li>
+    <li><span class="lang">IT</span> <a href="privacy-it.html">Informativa sulla Privacy</a></li>
+    <li><span class="lang">NL</span> <a href="privacy-nl.html">Privacybeleid</a></li>
+    <li><span class="lang">PT</span> <a href="privacy-pt.html">Política de Privacidade</a></li>
+    <li><span class="lang">JA</span> <a href="privacy-ja.html">プライバシーポリシー</a></li>
+    <li><span class="lang">KO</span> <a href="privacy-ko.html">개인정보 처리방침</a></li>
+    <li><span class="lang">ZH</span> <a href="privacy-zh-Hans.html">隐私政策（简体）</a></li>
+    <li><span class="lang">ZH</span> <a href="privacy-zh-Hant.html">隱私權政策（繁體）</a></li>
   </ul>
 
   <h2>Legal</h2>
-  <ul class="link-list">
+  <ul class="links">
     <li><a href="impressum.html">Impressum / Imprint</a></li>
     <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a></li>
   </ul>
 
-  <h2>Support &amp; Contact</h2>
-  <p>For privacy questions, support requests, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <h2>Support</h2>
+  <p>Questions, bug reports, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <p>Built by one person.</p>
 
   <footer>
-    © 2026 Jan Zellerhoff · Dortmund, Germany ·
-    <a href="impressum.html">Impressum</a>
+    © 2026 Jan Zellerhoff · <a href="impressum.html">Impressum</a>
   </footer>
 
 </body>

@@ -12,7 +12,8 @@
 - **GitHub-Remote:** `https://github.com/zllhff/zllhff.github.io.git`
 - **Pages-Source:** `main`-Branch, Root-Verzeichnis (kein Jekyll-Build, plain HTML)
 - **Build-Time nach Push:** typisch 30–90 Sek bis live
-- **Aktive Apps:** [[Faro]], [[Roll]], [[Kept]], [[shin]], [[Vow]], [[Floe]] (jeweils eigenes Subdir; Root-Index-Kacheln aus `assets/js/apps-data.js`). Vow + Floe noch nicht im Store (`storeUrl: null` → „Coming soon").
+- **Aktive Apps:** [[Faro]], [[Roll]], [[Kept]], [[Marker]], [[shin]], [[Till]], [[Vow]], [[Floe]] — jeweils eigenes Subdir; Root-Index-Kacheln aus `assets/js/apps-data.js`.
+- **Eingestellt:** **summa** — am 04.09.2026 aus dem App Store gezogen, wird nicht mehr vertrieben. Card aus der Gallery entfernt, Subdir bleibt als Legacy liegen, Seite ist eine Tombstone ohne Store-Link. Nicht wieder in `apps-data.js` aufnehmen.
 - **Aktive Legal-Pages pro App:** Privacy (+ Locale-Varianten), Impressum
 - **Impressum-Anschrift:** volle ladungsfähige Adresse `Luegstraße 22, 44267 Dortmund` (§ 5 DDG-Pflicht bei kommerziellem App-Vertrieb; Ort allein reicht nicht, Telefon ist nicht Pflicht). Mail überall `ahoi@sent.com`. Geplant: Wechsel auf c/o-Geschäftsadresse (impressumservice.de) — Otto-Task offen.
 
@@ -64,7 +65,7 @@ Keine andere Struktur. Keine Direkt-Links auf Privacy/Impressum vom Root — die
 - Root ist neutral in Style (kein App-spezifisches Branding), nutzt das `fafafa`-Background + `1a1a1a`-Foreground-Schema.
 - Cards alphabetisch sortiert nach App-Name.
 - Heading: „Jan Zellerhoff / iOS App Developer".
-- Footer: `© <Jahr> Jan Zellerhoff · Dortmund, Germany`.
+- Footer: `© <Jahr> Jan Zellerhoff`. **Keine Ortsangabe in Landing-Page-Footern** — die ladungsfähige Anschrift steht ausschließlich im Impressum (§ 5 DDG). Nicht wieder einführen.
 
 ### Per-App-Brand-Style
 - Jede App-Landing nutzt ihren eigenen Brand-Style (Farben, Typo, Voice).

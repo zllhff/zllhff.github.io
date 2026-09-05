@@ -3,116 +3,268 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="floe times sauna and cold plunge sessions on iPhone. Apple Health sync, weekly streaks, Live Activity. Privacy-first, one-time purchase." />
   <link rel="canonical" href="https://zllhff.github.io/floe/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
-  <meta property="og:title" content="floe · Sauna & Cold Plunge" />
-  <meta property="og:description" content="Time sauna and ice bath on iPhone, with Live Activity and Apple Health sync. On-device, no account." />
+  <meta property="og:title" content="floe · Sauna &amp; Cold Plunge" />
+  <meta property="og:description" content="Time the sauna and the cold plunge, hold a weekly protocol, and write every session to Apple Health. On-device, no account." />
   <meta property="og:url" content="https://zllhff.github.io/floe/" />
   <meta property="og:image" content="https://zllhff.github.io/assets/og/floe.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="floe — sauna and cold plunge, tracked on iPhone." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="floe · Sauna & Cold Plunge" />
-  <meta name="twitter:description" content="Time sauna and ice bath on iPhone, with Live Activity and Apple Health sync. On-device, no account." />
+  <meta name="twitter:title" content="floe · Sauna &amp; Cold Plunge" />
+  <meta name="twitter:description" content="Time the sauna and the cold plunge, hold a weekly protocol, and write every session to Apple Health. On-device, no account." />
   <meta name="twitter:image" content="https://zllhff.github.io/assets/og/floe.png" />
-  <title>Floe — Sauna &amp; Cold Plunge</title>
+  <meta name="twitter:image:alt" content="floe — sauna and cold plunge, tracked on iPhone." />
+  <title>floe — Sauna &amp; Cold Plunge Timer for iPhone</title>
+  <meta name="description" content="floe times sauna rounds and cold plunges on iPhone, tracks heat and cold minutes against a weekly protocol, and writes every session to Apple Health. Nothing leaves your device." />
+  <meta name="apple-itunes-app" content="app-id=6788988125" />
+  <link rel="icon" href="/assets/icons/floe.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "floe · Sauna & Cold Plunge",
+    "description": "floe times sauna rounds and cold plunges on iPhone, tracks heat and cold minutes against a weekly protocol, and writes every session to Apple Health. Nothing leaves your device.",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "iOS 18.0 or later",
+    "url": "https://zllhff.github.io/floe/",
+    "installUrl": "https://apps.apple.com/app/id6788988125",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "category": "Free download with in-app purchase"
+    },
+    "author": { "@type": "Person", "name": "Jan Zellerhoff", "url": "https://zllhff.github.io/" },
+    "publisher": { "@type": "Person", "name": "Jan Zellerhoff" },
+    "image": "https://zllhff.github.io/assets/og/floe.png"
+  }
+  </script>
   <style>
+    /*
+      floe is a dark app by nature: a temperature world that glows orange while
+      you are in the heat and turns cyan in the cold. The page keeps that
+      polarity — one warm accent, one cold one — over a near-black ground, and
+      lets the captures supply the colour. Light mode is the exception here,
+      not the default.
+    */
     :root {
-      --ice: #5FC7E8;
-      --ember: #FF7A2C;
-      --bg: #0B1620;
-      --fg: #EEF6F9;
-      --muted: #9FB2BC;
-      --border: rgba(255,255,255,0.10);
+      --accent:    #5FC7E8;
+      --warm:      #E4622B;
+      --bg:        #0B1620;
+      --surface:   #101F2B;
+      --ink:       #EEF6F9;
+      --secondary: #9FB2BC;
+      --tertiary:  #6C808C;
+      --hairline:  #1B2C38;
+      --bezel:     #24333E;
+      --bezel-edge: rgba(255,255,255,.14);
+      --cta-ink:   #08121A;
     }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg:        #F2F7FA;
+        --surface:   #FFFFFF;
+        --ink:       #0E1D27;
+        --secondary: #46606E;
+        --tertiary:  #7B929F;
+        --hairline:  #DCE7ED;
+        --bezel:     #CFDCE4;
+        --bezel-edge: rgba(0,0,0,.12);
+        --accent:    #1E7E9E;
+        --cta-ink:   #FFFFFF;
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-      max-width: 640px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 40px 24px 64px;
-      background:
-        radial-gradient(120% 80% at 15% 0%, rgba(95,199,232,0.14), transparent 60%),
-        radial-gradient(120% 80% at 85% 100%, rgba(255,122,44,0.16), transparent 60%),
-        var(--bg);
-      color: var(--fg);
+      padding: 56px 24px 72px;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.55;
-      min-height: 100vh;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
     }
-    .back { font-size: 13px; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 40px; }
-    .wordmark {
-      font-size: 40px; font-weight: 300; letter-spacing: 14px; margin: 0 0 12px;
-      background: linear-gradient(90deg, var(--ice), var(--ember));
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+
+    .back { font-size: 14px; color: var(--tertiary); text-decoration: none; display: inline-block; margin-bottom: 32px; }
+    .back:hover { color: var(--ink); }
+
+    .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .mark img { width: 64px; height: 64px; border-radius: 15px; display: block; }
+    /* The wordmark is set wide and light, the way the app draws it. */
+    .mark .name { font-size: 24px; font-weight: 300; letter-spacing: 0.18em; }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+      font-weight: 400;
+      margin: 0 0 28px;
+      font-family: ui-serif, Georgia, "Iowan Old Style", serif;
     }
-    .tag { font-size: 20px; font-weight: 300; font-family: ui-serif, "New York", Georgia, serif; color: var(--fg); margin: 0 0 6px; }
-    .sub { color: var(--muted); font-size: 15px; margin: 0 0 40px; }
-    .links { display: flex; flex-direction: column; gap: 1px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-    .links a {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 18px; text-decoration: none; color: var(--fg);
-      background: rgba(255,255,255,0.03); font-size: 15px;
-    }
-    .links a:hover { background: rgba(255,255,255,0.06); }
-    .links a span { color: var(--muted); }
-    footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
-    footer a { color: var(--ice); }
-      .store-button {
+    h1 .quiet { color: var(--secondary); font-style: italic; }
+
+    .lede { font-size: 19px; color: var(--secondary); margin: 0 0 32px; max-width: 34em; }
+
+    .cta {
       display: inline-block;
-      padding: 12px 22px;
+      padding: 13px 26px;
       border-radius: 999px;
-      background: #5FC7E8;
-      color: #0B1620;
+      background: var(--accent);
+      color: var(--cta-ink);
       font-size: 16px;
       font-weight: 600;
       text-decoration: none;
-      margin: 0 0 8px;
+      transition: opacity .15s ease;
     }
-    .store-button:hover { opacity: 0.9; }
+    .cta:hover { opacity: .88; }
+    .meta { font-size: 14px; color: var(--tertiary); margin: 14px 0 0; }
+
     .shots {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       overflow-x: auto;
-      padding: 8px 0 16px;
+      margin: 56px -24px 8px;
+      padding: 0 24px 12px;
+      scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
-    .shots img {
-      height: 380px;
-      width: auto;
-      border-radius: 16px;
-      border: 1px solid rgba(127,127,127,0.25);
+    .device {
       flex: 0 0 auto;
+      scroll-snap-align: start;
+      padding: 7px;
+      border-radius: 44px;
+      background: var(--bezel);
+      box-shadow: 0 0 0 1px var(--bezel-edge) inset;
     }
+    .device img {
+      display: block;
+      height: 446px;
+      width: auto;
+      border-radius: 37px;
+      background: var(--surface);
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 56px 0 16px;
+    }
+
+    .rows { border-top: 1px solid var(--hairline); }
+    .row { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
+    .row h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.2px; }
+    .row p { margin: 0; color: var(--secondary); font-size: 16px; }
+
+    p { margin: 0 0 16px; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tertiary); }
+    a:hover { text-decoration-color: var(--ink); }
+
+    ul.links { list-style: none; padding: 0; margin: 0; }
+    ul.links li { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 16px; }
+    ul.links .lang {
+      display: inline-block;
+      width: 34px;
+      font-size: 12px;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14px;
+      color: var(--tertiary);
+    }
+    footer a { color: var(--tertiary); }
   </style>
 </head>
 <body>
-  <a class="back" href="../index.html">← All apps</a>
-  <h1 class="wordmark">floe</h1>
-  <p class="tag">Heat. Cold. Repeat.</p>
 
-  <p><a class="store-button" href="https://apps.apple.com/app/id6788988125">Download on the App&nbsp;Store</a></p>
+  <a class="back" href="/">← All apps</a>
 
-  <div class="shots" aria-label="App Store screenshots">
-    <img src="/assets/screenshots/floe/en/1.jpg" alt="floe screenshot 1" loading="lazy" />
-    <img src="/assets/screenshots/floe/en/2.jpg" alt="floe screenshot 2" loading="lazy" />
-    <img src="/assets/screenshots/floe/en/3.jpg" alt="floe screenshot 3" loading="lazy" />
-    <img src="/assets/screenshots/floe/en/4.jpg" alt="floe screenshot 4" loading="lazy" />
-    <img src="/assets/screenshots/floe/en/5.jpg" alt="floe screenshot 5" loading="lazy" />
-    <img src="/assets/screenshots/floe/en/6.jpg" alt="floe screenshot 6" loading="lazy" />
+  <div class="mark">
+    <img src="/assets/icons/floe.png" alt="" width="64" height="64" />
+    <span class="name">f l o e</span>
   </div>
-  <p class="sub">A quiet tracker for the oldest recovery ritual — sauna and cold plunge, on iPhone. Your sessions stay on your device.</p>
 
-  <nav class="links">
-    <a href="privacy.html">Privacy Policy <span>→</span></a>
-    <a href="terms.html">Terms of Use <span>→</span></a>
-    <a href="impressum.html">Imprint <span>→</span></a>
-  </nav>
+  <h1>Heat, then cold.<br /><span class="quiet">Both timed properly.</span></h1>
+
+  <p class="lede">
+    There is no clock in the sauna you actually trust, and the plunge always
+    felt longer than it was. So you estimate, and the week ends without you
+    really knowing whether you did enough of either.
+  </p>
+  <p class="lede">
+    floe times both and keeps the running weekly total. Leave the phone on the
+    bench with your towel; the timer carries on without it.
+  </p>
+
+  <p><a class="cta" href="https://apps.apple.com/app/id6788988125">Download on the App&nbsp;Store</a></p>
+  <p class="meta">iPhone and iPad · iOS&nbsp;18 · one-time purchase or subscription</p>
+
+  <div class="shots" aria-label="floe on iPhone">
+    <div class="device"><img src="/assets/shots/floe/1-home.jpg" alt="The week so far: 22 of 57 heat minutes, 3 of 11 cold minutes, and a seven week streak." loading="lazy" width="660" height="1428" /></div>
+    <div class="device"><img src="/assets/shots/floe/2-sauna_config.jpg" alt="Setting up a sauna session: three rounds, fifteen minutes each, five minute breaks, 85 degrees." loading="lazy" width="660" height="1428" /></div>
+    <div class="device"><img src="/assets/shots/floe/3-cold_live.jpg" alt="A cold plunge in progress, counting up: two minutes eighteen immersed." loading="lazy" width="660" height="1428" /></div>
+    <div class="device"><img src="/assets/shots/floe/4-stats.jpg" alt="Progress: longest hold four minutes, 44 sessions, heat and cold time split, and a month of sessions as dots." loading="lazy" width="660" height="1428" /></div>
+  </div>
+
+  <h2>What it does</h2>
+  <div class="rows">
+    <div class="row">
+      <h3>A sauna round that runs itself</h3>
+      <p>Set the rounds, the minutes per round and the break once. From then on floe counts each round down and tells you when to go back in, with a Live Activity on the Lock Screen so the phone can stay out of the cabin.</p>
+    </div>
+    <div class="row">
+      <h3>The plunge counts up, not down</h3>
+      <p>You rarely know in advance how long you will last, so the cold timer counts up towards your target rather than down from it. Getting out early still logs the time you actually held.</p>
+    </div>
+    <div class="row">
+      <h3>A week measured against a protocol</h3>
+      <p>Heat and cold minutes accumulate towards a weekly target instead of a daily one, so a quiet Tuesday is simply something Saturday can make up for. The week is what counts, not the streak.</p>
+    </div>
+    <div class="row">
+      <h3>Sessions land in Apple Health</h3>
+      <p>Each finished session is written to Health as a workout, so it shows up alongside everything else you track. Totals, longest holds and awards stay in floe itself.</p>
+    </div>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>
+    Your sessions live on your device. There is no account to make, nothing is
+    uploaded, and floe collects no analytics. The one thing it writes to is
+    Apple Health, and only after you have granted permission.
+  </p>
+  <ul class="links">
+    <li><span class="lang">EN</span> <a href="privacy.html">Privacy Policy</a></li>
+  </ul>
+
+  <h2>Legal</h2>
+  <ul class="links">
+    <li><a href="terms.html">Terms of Use</a></li>
+    <li><a href="impressum.html">Impressum / Imprint</a></li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>Questions, bug reports, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <p>Built by one person.</p>
 
   <footer>
-    <p>Questions? <a href="mailto:ahoi@sent.com">ahoi@sent.com</a></p>
-    <p>Icons: <a href="https://icon-sets.iconify.design/solar/">Solar Icon Set</a> by 480 Design, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    © 2026 Jan Zellerhoff · <a href="impressum.html">Impressum</a>
   </footer>
+
 </body>
 </html>

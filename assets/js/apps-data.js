@@ -90,12 +90,12 @@ export const APPS = [
     features: {
       de: [
         'Sauna-Timer mit Runden, Live-Aktivität und Erinnerungen',
-        'Eisbad-Timer mit Ziel — Handy weglegen, Timer läuft weiter',
+        'Eisbad-Timer mit Ziel: Handy weglegen, Timer läuft weiter',
         'Wochen-Streaks, Awards und Apple-Health-Sync',
       ],
       en: [
         'Sauna timer with rounds, Live Activity, and reminders',
-        'Cold plunge count-up with your target — phone stays on the bench',
+        'Cold plunge count-up with your target: phone stays on the bench',
         'Weekly streaks, awards, and Apple Health sync',
       ],
     },
@@ -268,18 +268,18 @@ export const APPS = [
       en: "Roll believes tidying thousands of photos shouldn't take hours of scrolling, and shouldn't need a cloud service that sees your private pictures. Sorting happens entirely on your iPhone, one clear decision at a time.",
     },
     benefit: {
-      de: 'Das gute Foto versteckt sich zwischen zehn, die fast gleich aussehen. Das falsche zu löschen fühlt sich schlimmer an, als alle zehn zu behalten — also behältst du alle zehn. Roll sucht das eine heraus und sagt dir warum.',
+      de: 'Das gute Foto versteckt sich zwischen zehn, die fast gleich aussehen. Das falsche zu löschen fühlt sich schlimmer an, als alle zehn zu behalten, also behältst du alle zehn. Roll sucht das eine heraus und sagt dir warum.',
       en: 'The good photo is hiding between ten that look almost the same. Deleting the wrong one feels worse than keeping all ten, so you keep all ten. Roll picks the keeper and tells you why.',
     },
     features: {
       de: [
         'Gruppiert Serien, Duplikate und Screenshots zu Stapeln',
-        'Schlägt das beste Bild vor — mit Begründung',
+        'Schlägt das beste Bild vor, mit Begründung',
         'Favoriten und Album-Fotos sind geschützt',
       ],
       en: [
         'Groups bursts, duplicates and screenshots into stacks',
-        'Proposes the best frame — and explains why',
+        'Proposes the best frame, and explains why',
         'Favourites and album photos are protected',
       ],
     },
@@ -360,66 +360,6 @@ export const APPS = [
       ],
     },
     pageUrl: 'shin/',
-  },
-  {
-    id: 'summa',
-    name: 'summa',
-    icon: 'assets/icons/summa.png',
-    storeUrl: 'https://apps.apple.com/app/id6789972796',
-    theme: {
-      bg: '#F4F7F9',
-      surface: '#FFFFFF',
-      text: '#12232B',
-      muted: '#566670',
-      accent: '#216687',
-      buttonText: '#FFFFFF',
-      font: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif",
-      fontWeight: '600',
-      letterSpacing: '-0.02em',
-    },
-    tagline: {
-      de: 'PDF-Kontoauszug rein, saubere Excel- oder CSV-Datei raus. Auf deinem iPhone.',
-      en: 'Bank statement PDF in, clean Excel or CSV out. On your iPhone.',
-    },
-    philosophy: {
-      de: 'summa verwandelt Kontoauszüge in strukturierte Tabellen. Ohne Bank-Login, ohne Cloud, ohne dass deine Auszüge je das Gerät verlassen. Jede Zeile wird gegen den Saldo geprüft; nichts wird als sauber gezeigt, was nicht aufgeht.',
-      en: 'summa turns bank statements into structured spreadsheets. No bank login, no cloud, and your statements never leave the device. Every row is checked against the balance; nothing is shown as clean unless it reconciles.',
-    },
-    benefit: {
-      de: 'Importiere einen PDF-Auszug, prüfe die abgeglichenen Zeilen und exportiere als Excel oder CSV. Für Steuer, Buchhaltung und Nebenkosten. Alles bleibt auf deinem Gerät.',
-      en: 'Import a PDF statement, review the reconciled rows, and export to Excel or CSV. For taxes, bookkeeping and expenses. Everything stays on your device.',
-    },
-    features: {
-      de: [
-        'PDF-Kontoauszug → Excel (.xlsx) oder CSV, on-device',
-        'Bilanz-Abgleich markiert Zeilen, die nicht aufgehen',
-        'CSV für Excel-DE, US und QuickBooks',
-      ],
-      en: [
-        'Bank statement PDF → Excel (.xlsx) or CSV, on-device',
-        'Balance check flags rows that do not add up',
-        'CSV for Excel-DE, US and QuickBooks',
-      ],
-    },
-    screenshots: {
-      de: [
-        'assets/screenshots/summa/de/1.jpg',
-        'assets/screenshots/summa/de/2.jpg',
-        'assets/screenshots/summa/de/3.jpg',
-        'assets/screenshots/summa/de/4.jpg',
-        'assets/screenshots/summa/de/5.jpg',
-        'assets/screenshots/summa/de/6.jpg',
-      ],
-      en: [
-        'assets/screenshots/summa/en/1.jpg',
-        'assets/screenshots/summa/en/2.jpg',
-        'assets/screenshots/summa/en/3.jpg',
-        'assets/screenshots/summa/en/4.jpg',
-        'assets/screenshots/summa/en/5.jpg',
-        'assets/screenshots/summa/en/6.jpg',
-      ],
-    },
-    pageUrl: 'summa/',
   },
   {
     id: 'till',

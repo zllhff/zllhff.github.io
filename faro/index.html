@@ -3,137 +3,264 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Faro — A Daily Voyage</title>
-  <meta name="description" content="Faro turns one daily promise into a calm voyage across a real world map. Privacy-first iOS app. One-time purchase, no subscription." />
   <link rel="canonical" href="https://zllhff.github.io/faro/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
   <meta property="og:title" content="Faro · A Daily Voyage" />
-  <meta property="og:description" content="Keep one daily promise and a boat sails a real world map. No streak guilt — miss a day and your boat waits at anchor. Buy once, private by design." />
+  <meta property="og:description" content="A daily promise sails a boat across a real world map. No streaks to break: miss a day and the journey waits at anchor." />
   <meta property="og:url" content="https://zllhff.github.io/faro/" />
   <meta property="og:image" content="https://zllhff.github.io/assets/og/faro.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Faro — a daily voyage." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Faro · A Daily Voyage" />
-  <meta name="twitter:description" content="Keep one daily promise and a boat sails a real world map. No streak guilt — miss a day and your boat waits at anchor. Buy once, private by design." />
+  <meta name="twitter:description" content="A daily promise sails a boat across a real world map. No streaks to break: miss a day and the journey waits at anchor." />
   <meta name="twitter:image" content="https://zllhff.github.io/assets/og/faro.png" />
+  <meta name="twitter:image:alt" content="Faro — a daily voyage." />
+  <title>Faro — Habit Tracker Without Streaks for iPhone</title>
+  <meta name="description" content="Faro turns one daily promise into a voyage across a real map. Miss a day and the boat waits at anchor instead of resetting a streak. Habit, fasting timer or a long challenge. On-device, one-time purchase." />
+  <meta name="apple-itunes-app" content="app-id=6785093908" />
+  <link rel="icon" href="/assets/icons/faro.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Faro · A Daily Voyage",
+    "description": "Faro turns one daily promise into a voyage across a real map. Miss a day and the boat waits at anchor instead of resetting a streak. Habit, fasting timer or a long challenge. On-device, one-time purchase.",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "iOS 18.0 or later",
+    "url": "https://zllhff.github.io/faro/",
+    "installUrl": "https://apps.apple.com/app/id6785093908",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "category": "Free download with in-app purchase"
+    },
+    "author": { "@type": "Person", "name": "Jan Zellerhoff", "url": "https://zllhff.github.io/" },
+    "publisher": { "@type": "Person", "name": "Jan Zellerhoff" },
+    "image": "https://zllhff.github.io/assets/og/faro.png"
+  }
+  </script>
   <style>
+    /*
+      Faro is a chart in the dark: deep navy paper, a single brass accent for
+      anything lit, and a serif that belongs on a sea map. The captures are
+      finished App Store panels rather than bare screens, so they are shown
+      flat here — drawing a device frame around an image that already contains
+      one would stack two phones.
+    */
     :root {
-      --amber: #B0710F;
-      --bg: #FAF7F2;
-      --fg: #1F1B17;
-      --muted: #6B6359;
-      --border: #E6DFD3;
+      --accent:    #E2A53F;
+      --bg:        #0D141D;
+      --surface:   #101A24;
+      --ink:       #F4EDE0;
+      --secondary: #A7B3C2;
+      --tertiary:  #74838F;
+      --hairline:  #1D2833;
+      --cta-ink:   #101A24;
     }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg:        #F6F1E6;
+        --surface:   #FFFFFF;
+        --ink:       #1B2530;
+        --secondary: #4E5C69;
+        --tertiary:  #8A6A32;
+        --hairline:  #E3D9C6;
+        --accent:    #A9761C;
+        --cta-ink:   #FFFFFF;
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-      max-width: 720px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 32px 24px 64px;
+      padding: 56px 24px 72px;
       background: var(--bg);
-      color: var(--fg);
+      color: var(--ink);
       line-height: 1.55;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
     }
-    h1 { font-size: 40px; letter-spacing: -0.5px; margin: 0 0 12px; font-weight: 800; }
-    h2 { font-size: 22px; margin: 48px 0 12px; letter-spacing: -0.1px; }
-    p, li { font-size: 16px; color: var(--fg); }
-    a { color: var(--amber); }
-    .tagline { font-size: 19px; color: var(--muted); margin: 0 0 32px; }
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(176, 113, 15, 0.10);
-      color: var(--amber);
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 16px;
+
+    .back { font-size: 14px; color: var(--tertiary); text-decoration: none; display: inline-block; margin-bottom: 32px; }
+    .back:hover { color: var(--ink); }
+
+    .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .mark img { width: 64px; height: 64px; border-radius: 15px; display: block; }
+    .mark .name { font-size: 28px; font-weight: 400; font-family: ui-serif, Georgia, "Iowan Old Style", serif; }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 46px);
+      line-height: 1.14;
+      letter-spacing: -0.4px;
+      font-weight: 400;
+      margin: 0 0 28px;
+      font-family: ui-serif, Georgia, "Iowan Old Style", serif;
     }
-    .divider { height: 1px; background: var(--border); margin: 48px 0; }
-    .store-button {
+    h1 .quiet { color: var(--secondary); }
+
+    .lede { font-size: 19px; color: var(--secondary); margin: 0 0 32px; max-width: 34em; }
+
+    .cta {
       display: inline-block;
-      padding: 12px 22px;
+      padding: 13px 26px;
       border-radius: 999px;
-      background: var(--amber);
-      color: #fff;
+      background: var(--accent);
+      color: var(--cta-ink);
       font-size: 16px;
       font-weight: 600;
       text-decoration: none;
-      margin: 0 0 8px;
+      transition: opacity .15s ease;
     }
-    .store-button:hover { opacity: 0.9; }
+    .cta:hover { opacity: .88; }
+    .meta { font-size: 14px; color: var(--tertiary); margin: 14px 0 0; }
+
     .shots {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
-      padding: 8px 0 16px;
+      margin: 56px -24px 8px;
+      padding: 0 24px 12px;
+      scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
-    .shots img {
-      height: 380px;
-      width: auto;
-      border-radius: 16px;
-      border: 1px solid var(--border);
+    /* Finished panels: rounded, hairline-edged, no added bezel. */
+    .panel {
       flex: 0 0 auto;
+      scroll-snap-align: start;
+      display: block;
+      height: 520px;
+      width: auto;
+      border-radius: 20px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
     }
-    .lang { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 6px; }
-    .link-list { list-style: none; padding-left: 0; }
-    .link-list li { margin-bottom: 10px; font-size: 16px; }
-    .link-list .lang { display: inline-block; width: 36px; }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 56px 0 16px;
+    }
+
+    .rows { border-top: 1px solid var(--hairline); }
+    .row { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
+    .row h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.2px; }
+    .row p { margin: 0; color: var(--secondary); font-size: 16px; }
+
+    p { margin: 0 0 16px; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tertiary); }
+    a:hover { text-decoration-color: var(--ink); }
+
+    ul.links { list-style: none; padding: 0; margin: 0; }
+    ul.links li { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 16px; }
+    ul.links .lang {
+      display: inline-block;
+      width: 34px;
+      font-size: 12px;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+
     footer {
       margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
       font-size: 14px;
-      color: var(--muted);
+      color: var(--tertiary);
     }
-    footer a { color: var(--muted); text-decoration: underline; }
+    footer a { color: var(--tertiary); }
   </style>
 </head>
 <body>
 
-  <span class="pill">Faro · A Daily Voyage</span>
-  <h1>Faro</h1>
-  <p class="tagline">Keep one daily promise, and a boat sails the real world map for you. Forgiving, never resets. Buy once, no subscription.</p>
+  <a class="back" href="/">← All apps</a>
 
-  <p>Faro turns a single promise to yourself into a calm voyage across real geography — port by port, chapter by chapter. Keep today and the boat sails on; miss a day and it simply waits at anchor. Collect countries in your passport, earn seals for finished chapters, and watch your lifelong Atlas fill in. Everything stays on your device. No account. No subscription.</p>
-
-  <p><a class="store-button" href="https://apps.apple.com/app/id6785093908">Download on the App&nbsp;Store</a></p>
-
-  <div class="shots" aria-label="App Store screenshots">
-    <img src="/assets/screenshots/faro/en/1.jpg" alt="Faro screenshot 1" loading="lazy" />
-    <img src="/assets/screenshots/faro/en/2.jpg" alt="Faro screenshot 2" loading="lazy" />
-    <img src="/assets/screenshots/faro/en/3.jpg" alt="Faro screenshot 3" loading="lazy" />
-    <img src="/assets/screenshots/faro/en/4.jpg" alt="Faro screenshot 4" loading="lazy" />
-    <img src="/assets/screenshots/faro/en/5.jpg" alt="Faro screenshot 5" loading="lazy" />
-    <img src="/assets/screenshots/faro/en/6.jpg" alt="Faro screenshot 6" loading="lazy" />
-    <img src="/assets/screenshots/faro/en/7.jpg" alt="Faro screenshot 7" loading="lazy" />
+  <div class="mark">
+    <img src="/assets/icons/faro.png" alt="" width="64" height="64" />
+    <span class="name">Faro</span>
   </div>
 
-  <p>Designed in Germany. Solo-developed.</p>
+  <h1>A promise you keep.<br /><span class="quiet">A boat that moves.</span></h1>
 
-  <h2>Privacy Policy</h2>
-  <ul class="link-list">
+  <p class="lede">
+    Streaks punish the day you miss. One bad week and the counter is back at
+    zero, so you quietly stop opening the app altogether. That is the app
+    failing, not you.
+  </p>
+  <p class="lede">
+    Faro turns a daily promise into a voyage along a real coastline. Miss a day
+    and the boat drops anchor and waits. Nothing resets, nothing is lost, and
+    you carry on from where you stopped.
+  </p>
+
+  <p><a class="cta" href="https://apps.apple.com/app/id6785093908">Download on the App&nbsp;Store</a></p>
+  <p class="meta">iPhone, iPad and Apple&nbsp;Watch · iOS&nbsp;18 · one-time purchase, no subscription</p>
+
+  <div class="shots" aria-label="Faro on iPhone">
+    <img class="panel" src="/assets/screenshots/faro/en/2.jpg" alt="The map: a boat partway between Huelva and Cádiz, with today's promise and a Promise kept today button." loading="lazy" width="1279" height="2778" />
+    <img class="panel" src="/assets/screenshots/faro/en/3.jpg" alt="At anchor near Algeciras. The logbook notes the journey waited two days and nothing was lost." loading="lazy" width="1279" height="2778" />
+    <img class="panel" src="/assets/screenshots/faro/en/4.jpg" alt="Two ways to earn miles: a 16:8 fasting timer counting down, and a habit set to five times a week." loading="lazy" width="1279" height="2778" />
+    <img class="panel" src="/assets/screenshots/faro/en/5.jpg" alt="The Camino Francés as a challenge: 327 of 780 km walked, fifteen kilometres ahead of a shadow pace." loading="lazy" width="1279" height="2778" />
+  </div>
+
+  <h2>What it does</h2>
+  <div class="rows">
+    <div class="row">
+      <h3>Progress you can point at</h3>
+      <p>Every day you keep the promise moves the boat further along a real coast towards a real port. Cádiz, then Gibraltar. Distance covered, rather than a number whose only meaning is that it must not become zero.</p>
+    </div>
+    <div class="row">
+      <h3>Missing a day costs nothing</h3>
+      <p>There is no streak to break. The boat waits at anchor and the logbook records how long. Come back after two days or two weeks and the voyage resumes from exactly the same place.</p>
+    </div>
+    <div class="row">
+      <h3>Four kinds of promise</h3>
+      <p>A daily habit, a fasting window, the days you are simply living, or one long challenge. Same voyage, different ways of earning the miles, and you can change your mind later.</p>
+    </div>
+    <div class="row">
+      <h3>A route that walks with you</h3>
+      <p>Pick a real long-distance route such as the Camino Francés and your own step count moves you along it, racing a quiet shadow walking the same path at a steady pace.</p>
+    </div>
+    <div class="row">
+      <h3>On the Lock Screen and the wrist</h3>
+      <p>Widgets, a Live Activity and an Apple Watch app, so keeping today's promise takes a single tap without opening anything.</p>
+    </div>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>
+    Your promise, your logbook and your position all stay on your device.
+    There is no account and no server involved. If you choose a step-based
+    challenge, Faro reads your step count from Apple Health, and only after
+    you have granted permission.
+  </p>
+  <ul class="links">
     <li><span class="lang">EN</span> <a href="privacy.html">Privacy Policy</a></li>
     <li><span class="lang">DE</span> <a href="privacy-de.html">Datenschutzerklärung</a></li>
   </ul>
 
   <h2>Legal</h2>
-  <ul class="link-list">
+  <ul class="links">
     <li><a href="impressum.html">Impressum / Imprint</a></li>
     <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a></li>
   </ul>
 
-  <h2>Support &amp; Contact</h2>
-  <p>For privacy questions, support requests, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <h2>Support</h2>
+  <p>Questions, bug reports, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <p>Built by one person.</p>
 
   <footer>
-    © 2026 Jan Zellerhoff · Dortmund, Germany ·
-    <a href="impressum.html">Impressum</a>
+    © 2026 Jan Zellerhoff · <a href="impressum.html">Impressum</a>
   </footer>
 
 </body>

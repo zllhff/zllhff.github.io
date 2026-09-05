@@ -6,131 +6,253 @@
   <link rel="canonical" href="https://zllhff.github.io/vow/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
-  <meta property="og:title" content="Vow · Focus & App Blocker" />
-  <meta property="og:description" content="Phase-based app blocking, started by ritual — tap an NFC sticker and deep work, family time, or sleep begins. No gamification." />
+  <meta property="og:title" content="Vow · Focus &amp; App Blocker" />
+  <meta property="og:description" content="Phase-based app blocking started by ritual. Deep work, family time, sleep, each with its own rules. No streaks to maintain." />
   <meta property="og:url" content="https://zllhff.github.io/vow/" />
   <meta property="og:image" content="https://zllhff.github.io/assets/og/vow.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Vow — keep your word." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vow · Focus & App Blocker" />
-  <meta name="twitter:description" content="Phase-based app blocking, started by ritual — tap an NFC sticker and deep work, family time, or sleep begins. No gamification." />
+  <meta name="twitter:title" content="Vow · Focus &amp; App Blocker" />
+  <meta name="twitter:description" content="Phase-based app blocking started by ritual. Deep work, family time, sleep, each with its own rules. No streaks to maintain." />
   <meta name="twitter:image" content="https://zllhff.github.io/assets/og/vow.png" />
-  <title>Vow — Keep Your Word</title>
-  <meta name="description" content="Vow turns your phone into a ritual you keep — phase-based app blocking with an optional NFC tap and Apple Focus. Privacy-first iOS app. One-time purchase, no subscription." />
+  <meta name="twitter:image:alt" content="Vow — keep your word." />
+  <title>Vow — Focus &amp; App Blocker with NFC Rituals for iPhone</title>
+  <meta name="description" content="Vow blocks distracting apps in phases: deep work, family time, sleep. Start a phase with an NFC tap, set your own rules, and let notifications go quiet. No gamification, no streaks." />
+  <meta name="apple-itunes-app" content="app-id=6788273609" />
+  <link rel="icon" href="/assets/icons/vow.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vow · Focus & App Blocker",
+    "description": "Vow blocks distracting apps in phases: deep work, family time, sleep. Start a phase with an NFC tap, set your own rules, and let notifications go quiet. No gamification, no streaks.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "iOS 18.0 or later",
+    "url": "https://zllhff.github.io/vow/",
+    "installUrl": "https://apps.apple.com/app/id6788273609",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "category": "Free download with in-app purchase"
+    },
+    "author": { "@type": "Person", "name": "Jan Zellerhoff", "url": "https://zllhff.github.io/" },
+    "publisher": { "@type": "Person", "name": "Jan Zellerhoff" },
+    "image": "https://zllhff.github.io/assets/og/vow.png"
+  }
+  </script>
   <style>
+    /*
+      Vow is a vow, so the page is set like one: warm paper, a serif with some
+      weight to it, and a single bronze accent. The captures are finished App
+      Store panels with their own device already drawn, so they stand flat.
+    */
     :root {
-      --gold: #A8824C;
-      --bg: #F7F5F2;
-      --fg: #1A1815;
-      --muted: #8A857C;
-      --border: #E7E3DC;
+      --accent:    #7A5C30;
+      --bg:        #F7F5F2;
+      --surface:   #FFFFFF;
+      --ink:       #2A2724;
+      --secondary: #6A6255;
+      --tertiary:  #9A9184;
+      --hairline:  #E4DFD6;
+      --cta-ink:   #FFFFFF;
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent:    #C0A06A;
+        --bg:        #141210;
+        --surface:   #1C1917;
+        --ink:       #EDE8E0;
+        --secondary: #ADA598;
+        --tertiary:  #7B7366;
+        --hairline:  #262220;
+        --cta-ink:   #141210;
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-      max-width: 720px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 32px 24px 64px;
+      padding: 56px 24px 72px;
       background: var(--bg);
-      color: var(--fg);
+      color: var(--ink);
       line-height: 1.55;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
     }
-    .back { font-size: 14px; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 24px; }
-    .back:hover { color: var(--gold); }
-    h1 { font-size: 40px; letter-spacing: -0.5px; margin: 0 0 12px; font-weight: 800; }
-    h2 { font-size: 22px; margin: 48px 0 12px; letter-spacing: -0.1px; }
-    p, li { font-size: 16px; color: var(--fg); }
-    a { color: var(--gold); }
-    .tagline { font-size: 19px; color: var(--muted); margin: 0 0 32px; font-style: italic; }
-    .pill {
+
+    .back { font-size: 14px; color: var(--tertiary); text-decoration: none; display: inline-block; margin-bottom: 32px; }
+    .back:hover { color: var(--ink); }
+
+    .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .mark img { width: 64px; height: 64px; border-radius: 15px; display: block; }
+    .mark .name { font-size: 27px; font-weight: 400; font-family: ui-serif, Georgia, "Iowan Old Style", serif; }
+
+    h1 {
+      font-size: clamp(33px, 6.6vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.3px;
+      font-weight: 400;
+      margin: 0 0 28px;
+      font-family: ui-serif, Georgia, "Iowan Old Style", serif;
+    }
+    h1 .quiet { color: var(--secondary); }
+
+    .lede { font-size: 19px; color: var(--secondary); margin: 0 0 32px; max-width: 34em; }
+
+    .cta {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 13px 26px;
       border-radius: 999px;
-      background: rgba(168, 130, 76, 0.10);
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 16px;
-    }
-    .link-list { list-style: none; padding-left: 0; }
-    .link-list li { margin-bottom: 10px; font-size: 16px; }
-    .link-list .lang { display: inline-block; width: 36px; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
-    footer {
-      margin-top: 64px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-      color: var(--muted);
-    }
-    footer a { color: var(--muted); text-decoration: underline; }
-      .store-button {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 999px;
-      background: #A8824C;
-      color: #fff;
+      background: var(--accent);
+      color: var(--cta-ink);
       font-size: 16px;
       font-weight: 600;
       text-decoration: none;
-      margin: 0 0 8px;
+      transition: opacity .15s ease;
     }
-    .store-button:hover { opacity: 0.9; }
+    .cta:hover { opacity: .88; }
+    .meta { font-size: 14px; color: var(--tertiary); margin: 14px 0 0; }
+
     .shots {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
-      padding: 8px 0 16px;
+      margin: 56px -24px 8px;
+      padding: 0 24px 12px;
+      scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
-    .shots img {
-      height: 380px;
-      width: auto;
-      border-radius: 16px;
-      border: 1px solid rgba(127,127,127,0.25);
+    .panel {
       flex: 0 0 auto;
+      scroll-snap-align: start;
+      display: block;
+      height: 520px;
+      width: auto;
+      border-radius: 20px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
     }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 56px 0 16px;
+    }
+
+    .rows { border-top: 1px solid var(--hairline); }
+    .row { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
+    .row h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.2px; }
+    .row p { margin: 0; color: var(--secondary); font-size: 16px; }
+
+    p { margin: 0 0 16px; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tertiary); }
+    a:hover { text-decoration-color: var(--ink); }
+
+    ul.links { list-style: none; padding: 0; margin: 0; }
+    ul.links li { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 16px; }
+    ul.links .lang {
+      display: inline-block;
+      width: 34px;
+      font-size: 12px;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14px;
+      color: var(--tertiary);
+    }
+    footer a { color: var(--tertiary); }
   </style>
 </head>
 <body>
+
   <a class="back" href="/">← All apps</a>
 
-  <span class="pill">Vow · Focus &amp; App Blocker</span>
-  <h1>Vow</h1>
-  <p class="tagline">Keep your word.</p>
-
-  <p><a class="store-button" href="https://apps.apple.com/app/id6788273609">Download on the App&nbsp;Store</a></p>
-
-  <div class="shots" aria-label="App Store screenshots">
-    <img src="/assets/screenshots/vow/en/1.jpg" alt="Vow screenshot 1" loading="lazy" />
-    <img src="/assets/screenshots/vow/en/2.jpg" alt="Vow screenshot 2" loading="lazy" />
-    <img src="/assets/screenshots/vow/en/3.jpg" alt="Vow screenshot 3" loading="lazy" />
-    <img src="/assets/screenshots/vow/en/4.jpg" alt="Vow screenshot 4" loading="lazy" />
-    <img src="/assets/screenshots/vow/en/5.jpg" alt="Vow screenshot 5" loading="lazy" />
+  <div class="mark">
+    <img src="/assets/icons/vow.png" alt="" width="64" height="64" />
+    <span class="name">Vow</span>
   </div>
 
-  <p>Vow turns app-blocking into a ritual you actually keep. Choose a phase — Deep Work, Family time, Exercise, Sleep, or one of your own — and Vow blocks what distracts, backed by Apple's real Screen Time framework. Tap an NFC sticker to start or end a phase, and Vow can quietly turn on your linked Apple Focus too. Calm, no gamification, no account. Buy once, no subscription.</p>
+  <h1>A word you keep.<br /><span class="quiet">Not a fight you win.</span></h1>
 
-  <p>Designed in Germany. Solo-developed.</p>
+  <p class="lede">
+    Willpower is the wrong tool for a phone. It holds right up until the point
+    you are tired, and then it doesn't, and another evening has gone somewhere
+    you did not choose.
+  </p>
+  <p class="lede">
+    Vow turns putting the phone down into a small ritual instead. Start a phase
+    or tap a sticker, and the apps you named are genuinely out of reach until
+    the phase ends.
+  </p>
 
-  <h2>Privacy Policy</h2>
-  <ul class="link-list">
+  <p><a class="cta" href="https://apps.apple.com/app/id6788273609">Download on the App&nbsp;Store</a></p>
+  <p class="meta">iPhone and iPad · iOS&nbsp;18 · one-time purchase or yearly pass</p>
+
+  <div class="shots" aria-label="Vow on iPhone">
+    <img class="panel" src="/assets/screenshots/vow/en/3.jpg" alt="Choosing a phase: deep work, family time or sleep, each with its own blocking rules." loading="lazy" width="1279" height="2778" />
+    <img class="panel" src="/assets/screenshots/vow/en/2.jpg" alt="Family time running in a forest world, with a slide to end control and a limited emergency exit." loading="lazy" width="1279" height="2778" />
+    <img class="panel" src="/assets/screenshots/vow/en/4.jpg" alt="Setting up a phase: which apps to block, which world to show, and whether it starts and ends on its own." loading="lazy" width="1279" height="2778" />
+  </div>
+
+  <h2>What it does</h2>
+  <div class="rows">
+    <div class="row">
+      <h3>Phases, not one blunt switch</h3>
+      <p>Deep work, family time and sleep each carry their own list of what stays reachable. Being unreachable at the dinner table does not have to mean the same thing as being unreachable at your desk.</p>
+    </div>
+    <div class="row">
+      <h3>Started by a gesture, not a menu</h3>
+      <p>Put an NFC sticker on the desk, the kitchen table or the bedside, and touching the phone against it begins or ends the phase. The small physical act is doing most of the work.</p>
+    </div>
+    <div class="row">
+      <h3>Rules you set once</h3>
+      <p>Block a chosen list, or allow only a chosen list and shut out everything else. Start on a schedule if you want. End never, after a set time, or at a fixed hour.</p>
+    </div>
+    <div class="row">
+      <h3>A way out that costs something</h3>
+      <p>A short pause and a small, countable number of emergency exits. Real emergencies get through; idly reaching for the phone does not, because it has to be a decision.</p>
+    </div>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>
+    Your phases and settings stay on your device. There is no account and no
+    analytics. The blocking itself runs through Apple's own Screen Time
+    framework, so which apps you picked stays inside that system.
+  </p>
+  <ul class="links">
     <li><span class="lang">EN</span> <a href="privacy.html">Privacy Policy</a></li>
     <li><span class="lang">DE</span> <a href="privacy-de.html">Datenschutzerklärung</a></li>
   </ul>
 
   <h2>Legal</h2>
-  <ul class="link-list">
+  <ul class="links">
     <li><a href="impressum.html">Impressum / Imprint</a></li>
     <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a></li>
   </ul>
 
-  <h2>Support &amp; Contact</h2>
-  <p>For privacy questions, support requests, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <h2>Support</h2>
+  <p>Questions, bug reports, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <p>Built by one person.</p>
 
   <footer>
-    © 2026 Jan Zellerhoff · Dortmund, Germany ·
-    <a href="impressum.html">Impressum</a>
+    © 2026 Jan Zellerhoff · <a href="impressum.html">Impressum</a>
   </footer>
+
 </body>
 </html>

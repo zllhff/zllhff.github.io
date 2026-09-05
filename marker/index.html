@@ -3,133 +3,270 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Marker tracks your blood test results on your iPhone. Import lab reports, see every value next to its reference range, follow trends — all on-device." />
   <link rel="canonical" href="https://zllhff.github.io/marker/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
   <meta property="og:title" content="Marker · Blood Test Tracker" />
-  <meta property="og:description" content="Import a lab report and every value lines up next to its reference range. Trends over years, entirely on your device." />
+  <meta property="og:description" content="Import a lab report and every value lines up next to its reference range. Trends across years, processed entirely on your iPhone." />
   <meta property="og:url" content="https://zllhff.github.io/marker/" />
   <meta property="og:image" content="https://zllhff.github.io/assets/og/marker.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Marker — your lab results, tracked privately." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Marker · Blood Test Tracker" />
-  <meta name="twitter:description" content="Import a lab report and every value lines up next to its reference range. Trends over years, entirely on your device." />
+  <meta name="twitter:description" content="Import a lab report and every value lines up next to its reference range. Trends across years, processed entirely on your iPhone." />
   <meta name="twitter:image" content="https://zllhff.github.io/assets/og/marker.png" />
-  <title>Marker — On-device Lab Value Tracker</title>
+  <meta name="twitter:image:alt" content="Marker — your lab results, tracked privately." />
+  <title>Marker — Blood Test &amp; Lab Value Tracker for iPhone</title>
+  <meta name="description" content="Marker imports lab reports on your iPhone, places every blood value against its own reference range, and shows how each marker has moved across years. On-device, no account." />
+  <meta name="apple-itunes-app" content="app-id=6791303820" />
+  <link rel="icon" href="/assets/icons/marker.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Marker · Blood Test Tracker",
+    "description": "Marker imports lab reports on your iPhone, places every blood value against its own reference range, and shows how each marker has moved across years. On-device, no account.",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "iOS 17.0 or later",
+    "url": "https://zllhff.github.io/marker/",
+    "installUrl": "https://apps.apple.com/app/id6791303820",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "category": "Free download with in-app purchase"
+    },
+    "author": { "@type": "Person", "name": "Jan Zellerhoff", "url": "https://zllhff.github.io/" },
+    "publisher": { "@type": "Person", "name": "Jan Zellerhoff" },
+    "image": "https://zllhff.github.io/assets/og/marker.png"
+  }
+  </script>
   <style>
+    /*
+      Clinical without being cold: a near-white ground, one deep teal, and
+      restraint everywhere else. The captures are finished App Store panels
+      that already contain a device, so they are shown flat rather than framed.
+    */
     :root {
-      --teal: #2b6f6a;
-      --ink: #14181D;
-      --bg: #F4F7F6;
-      --bg2: #EDF2F1;
-      --muted: #566670;
-      --border: rgba(20,24,29,0.10);
+      --accent:    #2B6F6A;
+      --bg:        #F4F7F6;
+      --surface:   #FFFFFF;
+      --ink:       #14181D;
+      --secondary: #4A5A62;
+      --tertiary:  #7C8C93;
+      --hairline:  #DFE7E5;
+      --cta-ink:   #FFFFFF;
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent:    #63B3AC;
+        --bg:        #0E1413;
+        --surface:   #151D1C;
+        --ink:       #E8EFEE;
+        --secondary: #9DAFAC;
+        --tertiary:  #6E807D;
+        --hairline:  #1F2A28;
+        --cta-ink:   #0E1413;
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-      max-width: 640px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 40px 24px 64px;
-      background:
-        radial-gradient(120% 80% at 15% 0%, rgba(43,111,106,0.10), transparent 60%),
-        linear-gradient(180deg, var(--bg), var(--bg2));
+      padding: 56px 24px 72px;
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      min-height: 100vh;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
     }
-    .back { font-size: 13px; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 40px; }
-    .wordmark { font-size: 40px; font-weight: 600; letter-spacing: -1px; margin: 0 0 12px; color: var(--ink); }
-    .tag { font-size: 20px; font-weight: 500; color: var(--teal); margin: 0 0 6px; }
-    .sub { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
-    .features { list-style: none; padding: 0; margin: 0 0 32px; display: flex; flex-direction: column; gap: 8px; }
-    .features li { font-size: 15px; padding-left: 22px; position: relative; }
-    .features li::before { content: "→"; position: absolute; left: 0; color: var(--teal); }
-    .note {
-      font-size: 13px; color: var(--muted); background: rgba(43,111,106,0.06);
-      border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 0 0 32px;
+
+    .back { font-size: 14px; color: var(--tertiary); text-decoration: none; display: inline-block; margin-bottom: 32px; }
+    .back:hover { color: var(--ink); }
+
+    .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .mark img { width: 64px; height: 64px; border-radius: 15px; display: block; }
+    .mark .name { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -1px;
+      font-weight: 600;
+      margin: 0 0 28px;
     }
-    .links { display: flex; flex-direction: column; gap: 1px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-    .links a {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 18px; text-decoration: none; color: var(--ink);
-      background: rgba(255,255,255,0.55); font-size: 15px;
-    }
-    .links a:hover { background: rgba(255,255,255,0.85); }
-    .links a span { color: var(--muted); }
-    footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
-    footer a { color: var(--teal); }
-      .store-button {
+    h1 .quiet { color: var(--secondary); }
+
+    .lede { font-size: 19px; color: var(--secondary); margin: 0 0 32px; max-width: 34em; }
+
+    .cta {
       display: inline-block;
-      padding: 12px 22px;
+      padding: 13px 26px;
       border-radius: 999px;
-      background: #2b6f6a;
-      color: #fff;
+      background: var(--accent);
+      color: var(--cta-ink);
       font-size: 16px;
       font-weight: 600;
       text-decoration: none;
-      margin: 0 0 8px;
+      transition: opacity .15s ease;
     }
-    .store-button:hover { opacity: 0.9; }
+    .cta:hover { opacity: .88; }
+    .meta { font-size: 14px; color: var(--tertiary); margin: 14px 0 0; }
+
     .shots {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
-      padding: 8px 0 16px;
+      margin: 56px -24px 8px;
+      padding: 0 24px 12px;
+      scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
-    .shots img {
-      height: 380px;
-      width: auto;
-      border-radius: 16px;
-      border: 1px solid rgba(127,127,127,0.25);
+    .panel {
       flex: 0 0 auto;
+      scroll-snap-align: start;
+      display: block;
+      height: 520px;
+      width: auto;
+      border-radius: 20px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
     }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 56px 0 16px;
+    }
+
+    .rows { border-top: 1px solid var(--hairline); }
+    .row { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
+    .row h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.2px; }
+    .row p { margin: 0; color: var(--secondary); font-size: 16px; }
+
+    p { margin: 0 0 16px; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tertiary); }
+    a:hover { text-decoration-color: var(--ink); }
+
+    .note {
+      border-left: 3px solid var(--hairline);
+      padding: 2px 0 2px 16px;
+      color: var(--secondary);
+      font-size: 16px;
+      margin: 0 0 16px;
+    }
+
+    ul.links { list-style: none; padding: 0; margin: 0; }
+    ul.links li { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 16px; }
+    ul.links .lang {
+      display: inline-block;
+      width: 34px;
+      font-size: 12px;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14px;
+      color: var(--tertiary);
+    }
+    footer a { color: var(--tertiary); }
   </style>
 </head>
 <body>
-  <a class="back" href="../index.html">← All apps</a>
-  <h1 class="wordmark">Marker</h1>
-  <p class="tag">Your lab results, tracked on your iPhone.</p>
 
-  <p><a class="store-button" href="https://apps.apple.com/app/id6791303820">Download on the App&nbsp;Store</a></p>
+  <a class="back" href="/">← All apps</a>
 
-  <div class="shots" aria-label="App Store screenshots">
-    <img src="/assets/screenshots/marker/en/1.jpg" alt="Marker screenshot 1" loading="lazy" />
-    <img src="/assets/screenshots/marker/en/2.jpg" alt="Marker screenshot 2" loading="lazy" />
-    <img src="/assets/screenshots/marker/en/3.jpg" alt="Marker screenshot 3" loading="lazy" />
-    <img src="/assets/screenshots/marker/en/4.jpg" alt="Marker screenshot 4" loading="lazy" />
-    <img src="/assets/screenshots/marker/en/5.jpg" alt="Marker screenshot 5" loading="lazy" />
-    <img src="/assets/screenshots/marker/en/6.jpg" alt="Marker screenshot 6" loading="lazy" />
-    <img src="/assets/screenshots/marker/en/7.jpg" alt="Marker screenshot 7" loading="lazy" />
+  <div class="mark">
+    <img src="/assets/icons/marker.png" alt="" width="64" height="64" />
+    <span class="name">Marker</span>
   </div>
-  <p class="sub">Import a lab report and Marker lays every value next to the reference range
-  printed on that same report, then keeps a tidy history over time. Everything is read on your
-  iPhone; your lab values never leave your device. No account, no cloud, no sign-in.</p>
 
-  <ul class="features">
-    <li>Four ways to import: PDF, the iOS share sheet, your camera, or manual entry.</li>
-    <li>A clear history and trend for each marker over time.</li>
-    <li>A safe, checked read: values shown only against the range on your own report.</li>
+  <h1>Your blood work.<br /><span class="quiet">Years of it, side by side.</span></h1>
+
+  <p class="lede">
+    The lab hands you a PDF. You look at the one flagged line, and it goes in a
+    drawer. Next year, another PDF and another glance. The thing that would
+    actually tell you something, the direction a value has been moving, is the
+    thing you never get to see.
+  </p>
+  <p class="lede">
+    Marker reads the report on your iPhone, puts every value against the
+    reference range your own lab printed, and keeps the years next to each
+    other. Nothing is uploaded.
+  </p>
+
+  <p><a class="cta" href="https://apps.apple.com/app/id6791303820">Download on the App&nbsp;Store</a></p>
+  <p class="meta">iPhone and iPad · iOS&nbsp;17 · one-time purchase or subscription</p>
+
+  <div class="shots" aria-label="Marker on iPhone">
+    <img class="panel" src="/assets/screenshots/marker/en/2.jpg" alt="Adding a report: choose a PDF, pick a photo, take one, or enter the values by hand." loading="lazy" width="1282" height="2778" />
+    <img class="panel" src="/assets/screenshots/marker/en/3.jpg" alt="A report opened: haemoglobin, cholesterol and the rest, each shown where it sits inside its reference range." loading="lazy" width="1282" height="2778" />
+    <img class="panel" src="/assets/screenshots/marker/en/4.jpg" alt="Apolipoprotein B falling from 104 to 86 across five reports, with an explanation of what it measures." loading="lazy" width="1282" height="2778" />
+  </div>
+
+  <h2>What it does</h2>
+  <div class="rows">
+    <div class="row">
+      <h3>Any report, however it reaches you</h3>
+      <p>A PDF from the practice portal, a photo of the printout, or typed in by hand. Values are recognised automatically and shown to you to confirm before anything is saved.</p>
+    </div>
+    <div class="row">
+      <h3>Every value against its own range</h3>
+      <p>Not just a flag, but where the number actually sits between the bounds your lab printed. Bottom third, middle, or over the line, with the range itself always visible.</p>
+    </div>
+    <div class="row">
+      <h3>What the marker is even for</h3>
+      <p>Each value carries a plain explanation of what it measures and why it appears on the panel, with the clinical guideline it refers to named rather than implied.</p>
+    </div>
+    <div class="row">
+      <h3>Years, not snapshots</h3>
+      <p>One marker across every report you have added, drawn as a single line. A value that has come down from 104 to 86 over three years is a different fact than one reading on one day.</p>
+    </div>
+  </div>
+
+  <h2>What it is not</h2>
+  <p class="note">
+    Marker shows you what your own report says and explains the vocabulary. It
+    does not interpret your results, diagnose anything, or replace the
+    conversation with your doctor.
+  </p>
+
+  <h2>Privacy</h2>
+  <p>
+    Reports are read and stored on your device. There is no account, no cloud
+    and no analytics. Your lab values are the most personal data you are likely
+    to hand an app, which is exactly why Marker never sends them anywhere.
+  </p>
+  <ul class="links">
+    <li><span class="lang">EN</span> <a href="privacy.html">Privacy Policy</a></li>
   </ul>
 
-  <p class="note">Marker is for informational use only and is not a medical device. It does not
-  provide a diagnosis, medical advice, or treatment recommendations. Always talk to a qualified
-  healthcare professional about your results.</p>
+  <h2>Legal</h2>
+  <ul class="links">
+    <li><a href="terms.html">Terms of Use</a></li>
+    <li><a href="impressum.html">Impressum / Imprint</a></li>
+  </ul>
 
-  <nav class="links">
-    <a href="privacy.html">Privacy Policy <span>→</span></a>
-    <a href="terms.html">Terms of Use <span>→</span></a>
-    <a href="impressum.html">Impressum <span>→</span></a>
-    <a href="support.html">Support <span>→</span></a>
-  </nav>
+  <h2>Support</h2>
+  <p>Questions, bug reports, or anything else: <a href="support.html">Support</a> or <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <p>Built by one person.</p>
 
   <footer>
-    <p>Questions? <a href="mailto:ahoi@sent.com">ahoi@sent.com</a></p>
-    <p>© 2026 Jan Zellerhoff · Dortmund, Germany · <a href="impressum.html">Impressum</a></p>
-    <p>Icons: <a href="https://icon-sets.iconify.design/solar/">Solar Icon Set</a> by 480 Design, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    © 2026 Jan Zellerhoff · <a href="impressum.html">Impressum</a>
   </footer>
+
 </body>
 </html>

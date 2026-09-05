@@ -3,113 +3,269 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Till trackt Garantien und Gewährleistung auf deinem iPhone. Beleg scannen, Fristen automatisch berechnet, rechtzeitig erinnert — alles on-device." />
   <link rel="canonical" href="https://zllhff.github.io/till/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jan Zellerhoff · iOS Apps" />
-  <meta property="og:title" content="Till · Warranty Tracker" />
-  <meta property="og:description" content="Scan a receipt and Till tracks warranty deadlines, reminding you before they expire. On-device, no account." />
+  <meta property="og:title" content="Till · Garantie-Tracker" />
+  <meta property="og:description" content="Beleg scannen, Frist läuft. Till trackt Gewährleistung und Herstellergarantie getrennt und erinnert dich rechtzeitig. Alles auf dem iPhone." />
   <meta property="og:url" content="https://zllhff.github.io/till/" />
   <meta property="og:image" content="https://zllhff.github.io/assets/og/till.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Till — jede Garantie im Blick." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Till · Warranty Tracker" />
-  <meta name="twitter:description" content="Scan a receipt and Till tracks warranty deadlines, reminding you before they expire. On-device, no account." />
+  <meta name="twitter:title" content="Till · Garantie-Tracker" />
+  <meta name="twitter:description" content="Beleg scannen, Frist läuft. Till trackt Gewährleistung und Herstellergarantie getrennt und erinnert dich rechtzeitig. Alles auf dem iPhone." />
   <meta name="twitter:image" content="https://zllhff.github.io/assets/og/till.png" />
-  <title>Till — Garantien im Blick</title>
+  <meta name="twitter:image:alt" content="Till — jede Garantie im Blick." />
+  <title>Till — Garantie- und Gewährleistungs-Tracker fürs iPhone</title>
+  <meta name="description" content="Till trackt Garantien und Gewährleistung auf dem iPhone. Beleg scannen, Fristen werden automatisch berechnet und getrennt geführt, Erinnerung kommt vor Ablauf. Kein Konto, keine Cloud." />
+  <meta name="apple-itunes-app" content="app-id=6789970863" />
+  <link rel="icon" href="/assets/icons/till.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Till · Garantie-Tracker",
+    "description": "Till trackt Garantien und Gewährleistung auf dem iPhone. Beleg scannen, Fristen werden automatisch berechnet und getrennt geführt, Erinnerung kommt vor Ablauf. Kein Konto, keine Cloud.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "iOS 18.0 or later",
+    "url": "https://zllhff.github.io/till/",
+    "installUrl": "https://apps.apple.com/app/id6789970863",
+    "inLanguage": "de",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "category": "Free download with in-app purchase"
+    },
+    "author": { "@type": "Person", "name": "Jan Zellerhoff", "url": "https://zllhff.github.io/" },
+    "publisher": { "@type": "Person", "name": "Jan Zellerhoff" },
+    "image": "https://zllhff.github.io/assets/og/till.png"
+  }
+  </script>
   <style>
+    /*
+      Till ist Verwaltung, die sich nicht wie Verwaltung anfühlt: heller,
+      leicht kühler Grund, ein einziges Grün für alles, was noch läuft, und
+      Orange nur da, wo es knapp wird. Die Captures sind fertige App-Store-
+      Panels mit eigenem Geräterahmen und stehen deshalb flach.
+    */
     :root {
-      --mint: #0FA877;
-      --ink: #171B1E;
-      --bg: #F4F6F7;
-      --bg2: #EEF1F2;
-      --muted: #566670;
-      --border: rgba(23,27,30,0.10);
+      --accent:    #0FA877;
+      --warn:      #D9762B;
+      --bg:        #F4F6F7;
+      --surface:   #FFFFFF;
+      --ink:       #171B1E;
+      --secondary: #4C5A62;
+      --tertiary:  #7E8C93;
+      --hairline:  #E1E7E9;
+      --cta-ink:   #FFFFFF;
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --accent:    #3FC79A;
+        --bg:        #0F1315;
+        --surface:   #171C1F;
+        --ink:       #E9EFF1;
+        --secondary: #A2B0B6;
+        --tertiary:  #718087;
+        --hairline:  #212A2E;
+        --cta-ink:   #0F1315;
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-      max-width: 640px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 40px 24px 64px;
-      background:
-        radial-gradient(120% 80% at 15% 0%, rgba(15,168,119,0.10), transparent 60%),
-        linear-gradient(180deg, var(--bg), var(--bg2));
+      padding: 56px 24px 72px;
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
-      min-height: 100vh;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
     }
-    .back { font-size: 13px; color: var(--muted); text-decoration: none; display: inline-block; margin-bottom: 40px; }
-    .wordmark { font-size: 40px; font-weight: 600; letter-spacing: -1px; margin: 0 0 12px; color: var(--ink); }
-    .tag { font-size: 20px; font-weight: 500; color: var(--mint); margin: 0 0 6px; }
-    .sub { color: var(--muted); font-size: 15px; margin: 0 0 40px; }
-    .links { display: flex; flex-direction: column; gap: 1px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); }
-    .links a {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 18px; text-decoration: none; color: var(--ink);
-      background: rgba(255,255,255,0.55); font-size: 15px;
+
+    .back { font-size: 14px; color: var(--tertiary); text-decoration: none; display: inline-block; margin-bottom: 32px; }
+    .back:hover { color: var(--ink); }
+
+    .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .mark img { width: 64px; height: 64px; border-radius: 15px; display: block; }
+    .mark .name { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+
+    h1 {
+      font-size: clamp(33px, 6.6vw, 44px);
+      line-height: 1.13;
+      letter-spacing: -0.9px;
+      font-weight: 600;
+      margin: 0 0 28px;
     }
-    .links a:hover { background: rgba(255,255,255,0.85); }
-    .links a span { color: var(--muted); }
-    footer { color: var(--muted); font-size: 13px; margin-top: 40px; }
-    footer a { color: var(--mint); }
-      .store-button {
+    h1 .quiet { color: var(--secondary); }
+
+    .lede { font-size: 19px; color: var(--secondary); margin: 0 0 32px; max-width: 34em; }
+
+    .cta {
       display: inline-block;
-      padding: 12px 22px;
+      padding: 13px 26px;
       border-radius: 999px;
-      background: #0FA877;
-      color: #fff;
+      background: var(--accent);
+      color: var(--cta-ink);
       font-size: 16px;
       font-weight: 600;
       text-decoration: none;
-      margin: 0 0 8px;
+      transition: opacity .15s ease;
     }
-    .store-button:hover { opacity: 0.9; }
+    .cta:hover { opacity: .88; }
+    .meta { font-size: 14px; color: var(--tertiary); margin: 14px 0 0; }
+
     .shots {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
-      padding: 8px 0 16px;
+      margin: 56px -24px 8px;
+      padding: 0 24px 12px;
+      scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
-    .shots img {
-      height: 380px;
-      width: auto;
-      border-radius: 16px;
-      border: 1px solid rgba(127,127,127,0.25);
+    .panel {
       flex: 0 0 auto;
+      scroll-snap-align: start;
+      display: block;
+      height: 520px;
+      width: auto;
+      border-radius: 20px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
     }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      margin: 56px 0 16px;
+    }
+
+    .rows { border-top: 1px solid var(--hairline); }
+    .row { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
+    .row h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.2px; }
+    .row p { margin: 0; color: var(--secondary); font-size: 16px; }
+
+    p { margin: 0 0 16px; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tertiary); }
+    a:hover { text-decoration-color: var(--ink); }
+
+    .note {
+      border-left: 3px solid var(--hairline);
+      padding: 2px 0 2px 16px;
+      color: var(--secondary);
+      font-size: 16px;
+      margin: 0 0 16px;
+    }
+
+    ul.links { list-style: none; padding: 0; margin: 0; }
+    ul.links li { padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 16px; }
+    ul.links .lang {
+      display: inline-block;
+      width: 34px;
+      font-size: 12px;
+      color: var(--tertiary);
+      letter-spacing: 0.06em;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14px;
+      color: var(--tertiary);
+    }
+    footer a { color: var(--tertiary); }
   </style>
 </head>
 <body>
-  <a class="back" href="../index.html">← Alle Apps</a>
-  <h1 class="wordmark">Till</h1>
-  <p class="tag">Jede Garantie im Blick.</p>
 
-  <p><a class="store-button" href="https://apps.apple.com/app/id6789970863">Im App&nbsp;Store laden</a></p>
+  <a class="back" href="/">← Alle Apps</a>
 
-  <div class="shots" aria-label="App Store screenshots">
-    <img src="/assets/screenshots/till/de/1.jpg" alt="Till Screenshot 1" loading="lazy" />
-    <img src="/assets/screenshots/till/de/2.jpg" alt="Till Screenshot 2" loading="lazy" />
-    <img src="/assets/screenshots/till/de/3.jpg" alt="Till Screenshot 3" loading="lazy" />
-    <img src="/assets/screenshots/till/de/4.jpg" alt="Till Screenshot 4" loading="lazy" />
-    <img src="/assets/screenshots/till/de/5.jpg" alt="Till Screenshot 5" loading="lazy" />
-    <img src="/assets/screenshots/till/de/6.jpg" alt="Till Screenshot 6" loading="lazy" />
+  <div class="mark">
+    <img src="/assets/icons/till.png" alt="" width="64" height="64" />
+    <span class="name">Till</span>
   </div>
-  <p class="sub">Beleg scannen, Frist läuft. Till verfolgt Gewährleistung und Herstellergarantie
-  für dich — deine Belege verlassen nie dein Gerät. Kein Konto, keine Cloud.</p>
 
-  <nav class="links">
-    <a href="privacy.html">Datenschutz <span>→</span></a>
-    <a href="terms.html">Nutzungsbedingungen <span>→</span></a>
-    <a href="impressum.html">Impressum <span>→</span></a>
-    <a href="support.html">Support <span>→</span></a>
-  </nav>
+  <h1>Jede Frist im Blick.<br /><span class="quiet">Ohne Schuhkarton voll Belege.</span></h1>
+
+  <p class="lede">
+    Die Waschmaschine gibt nach zwei Jahren und vier Monaten auf. Der Kassenbon
+    liegt irgendwo, vielleicht. Und selbst wenn du ihn findest: War das noch
+    Gewährleistung oder schon Herstellergarantie, und wie lange lief die?
+  </p>
+  <p class="lede">
+    Till scannt den Beleg, rechnet beide Fristen aus und meldet sich, solange
+    eine Reklamation noch etwas bringt. Alles bleibt auf deinem iPhone.
+  </p>
+
+  <p><a class="cta" href="https://apps.apple.com/app/id6789970863">Im App&nbsp;Store laden</a></p>
+  <p class="meta">iPhone und iPad · iOS&nbsp;18 · Einmalkauf, kein Abo</p>
+
+  <div class="shots" aria-label="Till auf dem iPhone">
+    <img class="panel" src="/assets/screenshots/till/de/2.jpg" alt="Die Übersicht: Kaffeevollautomat mit noch 50 Tagen, darunter MacBook, Kopfhörer, Bohrmaschine und Matratze mit ihren Restlaufzeiten." loading="lazy" width="1279" height="2778" />
+    <img class="panel" src="/assets/screenshots/till/de/3.jpg" alt="Beleg hinzufügen: mit der Kamera scannen, aus Fotos wählen oder aus Dateien importieren." loading="lazy" width="1279" height="2778" />
+    <img class="panel" src="/assets/screenshots/till/de/4.jpg" alt="Beleg bestätigen: erkanntes Kaufdatum, Kategorie-Auswahl und ausgelesener Produktname samt Händler." loading="lazy" width="1279" height="2778" />
+  </div>
+
+  <h2>Was es macht</h2>
+  <div class="rows">
+    <div class="row">
+      <h3>Beleg scannen, den Rest macht Till</h3>
+      <p>Kamera drauf, und Kaufdatum, Händler und Produktname werden ausgelesen. Ein Foto aus der Mediathek oder ein PDF aus Dateien geht genauso. Vor dem Speichern siehst du, was erkannt wurde.</p>
+    </div>
+    <div class="row">
+      <h3>Gewährleistung und Garantie getrennt</h3>
+      <p>Zwei Fristen mit zwei verschiedenen Ansprechpartnern, die gern verwechselt werden. Till führt sie nebeneinander, statt sie zu einer einzigen Zahl zu verrühren.</p>
+    </div>
+    <div class="row">
+      <h3>Vorschlag statt Kleingedrucktes</h3>
+      <p>Sag, was es ist: Elektronik, Haushaltsgerät, Möbel, Matratze. Till schlägt die übliche Laufzeit vor, und du korrigierst sie, wenn der Hersteller etwas anderes zusagt.</p>
+    </div>
+    <div class="row">
+      <h3>Erinnerung, bevor es zu spät ist</h3>
+      <p>Der Ring am Eintrag färbt sich, wenn es knapp wird, und die Benachrichtigung kommt mit genug Vorlauf, dass Reklamieren noch realistisch ist.</p>
+    </div>
+  </div>
+
+  <h2>Kein Rechtsrat</h2>
+  <p class="note">
+    Till verwaltet deine Belege und Fristen. Es ersetzt keine Rechtsberatung,
+    und welche Ansprüche dir im Einzelfall zustehen, entscheidet nicht die App.
+  </p>
+
+  <h2>Datenschutz</h2>
+  <p>
+    Belege und Fristen liegen auf deinem Gerät. Es gibt kein Konto, keine
+    Cloud und keine Analyse. Deine Kaufhistorie verrät ziemlich viel über dich,
+    weshalb Till sie schlicht nirgendwohin schickt.
+  </p>
+  <ul class="links">
+    <li><span class="lang">DE</span> <a href="privacy.html">Datenschutzerklärung</a></li>
+  </ul>
+
+  <h2>Rechtliches</h2>
+  <ul class="links">
+    <li><a href="terms.html">Nutzungsbedingungen</a></li>
+    <li><a href="impressum.html">Impressum</a></li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>Fragen, Fehler oder sonst etwas: <a href="support.html">Support</a> oder <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
+  <p>Von einer Person gebaut.</p>
 
   <footer>
-    <p>Fragen? <a href="mailto:ahoi@sent.com">ahoi@sent.com</a></p>
-    <p>Icons: <a href="https://icon-sets.iconify.design/solar/">Solar Icon Set</a> by 480 Design, lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    © 2026 Jan Zellerhoff · <a href="impressum.html">Impressum</a>
   </footer>
+
 </body>
 </html>

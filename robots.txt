@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zllhff.github.io/sitemap.xml

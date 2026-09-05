@@ -2,9 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { APPS } from '../assets/js/apps-data.js';
 
-const REQUIRED_IDS = ['faro', 'floe', 'kept', 'marker', 'roll', 'shin', 'summa', 'till', 'vow'];
+// summa wurde am 04.09.2026 eingestellt und aus der Gallery genommen (Subdir bleibt als Legacy).
+const REQUIRED_IDS = ['faro', 'floe', 'kept', 'marker', 'roll', 'shin', 'till', 'vow'];
 
-test('APPS contains exactly the 9 expected apps, alphabetically', () => {
+test('APPS contains exactly the 8 expected apps, alphabetically', () => {
   assert.deepEqual(APPS.map((a) => a.id), REQUIRED_IDS);
 });
 

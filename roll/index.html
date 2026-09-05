@@ -72,6 +72,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    .back { font-size: 14px; color: var(--tertiary); text-decoration: none; display: inline-block; margin-bottom: 32px; }
+    .back:hover { color: var(--ink); }
+
     .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
     .mark img { width: 64px; height: 64px; border-radius: 15px; display: block; }
     .mark .name { font-size: 26px; font-weight: 600; letter-spacing: -0.4px; }
@@ -173,8 +176,40 @@
     }
     footer a { color: var(--tertiary); }
   </style>
+  <meta name="apple-itunes-app" content="app-id=6772247083" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Roll — Photo Curation for iOS",
+    "description": "Roll is a photo curation app for iOS. It groups near-identical shots, proposes the strongest frame and explains the choice. On-device, one-time purchase.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "iOS",
+    "url": "https://zllhff.github.io/roll/",
+    "installUrl": "https://apps.apple.com/app/id6772247083",
+    "inLanguage": "en",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "category": "Free download with in-app purchase"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Jan Zellerhoff",
+      "url": "https://zllhff.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Jan Zellerhoff"
+    },
+    "image": "https://zllhff.github.io/assets/og/roll-v2.png"
+  }
+  </script>
 </head>
 <body>
+
+  <a class="back" href="/">← All apps</a>
 
   <div class="mark">
     <img src="/assets/icons/roll.png" alt="" width="64" height="64" />
@@ -244,10 +279,10 @@
 
   <h2>Support</h2>
   <p>Questions, bug reports, or anything else: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
-  <p>Made in Dortmund, Germany. Built by one person.</p>
+  <p>Built by one person.</p>
 
   <footer>
-    © 2026 Jan Zellerhoff · Dortmund, Germany · <a href="impressum.html">Impressum</a>
+    © 2026 Jan Zellerhoff · <a href="impressum.html">Impressum</a>
   </footer>
 
 </body>
