@@ -25,7 +25,27 @@
   <meta name="twitter:image:alt" content="Roll — your photo library, finally manageable." />
   <title>Roll — Photo Curation for iOS</title>
   <meta name="description" content="Roll is a photo curation app for iOS. It groups near-identical shots, proposes the strongest frame and explains the choice. On-device, one-time purchase." />
+  <meta name="keywords" content="iPhone photo cleaner without subscription, duplicate photo finder, blurry photo cleaner, private photo cleaner, on-device photo organizer" />
   <link rel="icon" href="/assets/icons/roll.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Roll · Photo Cleaner & Curate",
+    "operatingSystem": "iOS 26 or later",
+    "applicationCategory": "PhotographyApplication",
+    "description": "A private, on-device iPhone photo curator that groups similar shots, explains its best-shot pick, and never deletes without approval.",
+    "url": "https://zllhff.github.io/roll/",
+    "downloadUrl": "https://apps.apple.com/app/id6772247083",
+    "installUrl": "https://apps.apple.com/app/id6772247083",
+    "image": "https://zllhff.github.io/assets/og/roll-v2.png",
+    "inLanguage": "en",
+    "author": {"@type": "Person", "name": "Jan Zellerhoff", "url": "https://zllhff.github.io/"},
+    "publisher": {"@type": "Person", "name": "Jan Zellerhoff"},
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Free to try; optional one-time lifetime purchase"},
+    "featureList": ["Similar and duplicate photo grouping", "Best-shot reasoning", "Blurry and weak shot detection", "On-device photo analysis", "No subscription"]
+  }
+  </script>
   <style>
     /*
       Roll's own design system ("Signal"): surfaces are white or near-black,
@@ -152,6 +172,8 @@
     .row { border-bottom: 1px solid var(--hairline); padding: 18px 0; }
     .row h3 { font-size: 17px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.2px; }
     .row p { margin: 0; color: var(--secondary); font-size: 16px; }
+    .faq dt { font-weight: 600; margin-top: 22px; }
+    .faq dd { margin: 6px 0 0; color: var(--secondary); }
 
     p { margin: 0 0 16px; }
     a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tertiary); }
@@ -177,35 +199,6 @@
     footer a { color: var(--tertiary); }
   </style>
   <meta name="apple-itunes-app" content="app-id=6772247083" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Roll — Photo Curation for iOS",
-    "description": "Roll is a photo curation app for iOS. It groups near-identical shots, proposes the strongest frame and explains the choice. On-device, one-time purchase.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "iOS",
-    "url": "https://zllhff.github.io/roll/",
-    "installUrl": "https://apps.apple.com/app/id6772247083",
-    "inLanguage": "en",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "EUR",
-      "category": "Free download with in-app purchase"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "Jan Zellerhoff",
-      "url": "https://zllhff.github.io/"
-    },
-    "publisher": {
-      "@type": "Person",
-      "name": "Jan Zellerhoff"
-    },
-    "image": "https://zllhff.github.io/assets/og/roll-v2.png"
-  }
-  </script>
 </head>
 <body>
 
@@ -270,6 +263,21 @@
     <li><span class="lang">ES</span> <a href="privacy-es.html">Política de Privacidad</a></li>
     <li><span class="lang">FR</span> <a href="privacy-fr.html">Politique de confidentialité</a></li>
   </ul>
+
+  <h2>Questions people ask</h2>
+  <dl class="faq">
+    <dt>Does iPhone already remove duplicate photos?</dt>
+    <dd>Apple Photos can merge exact duplicates. Roll also groups near-identical retakes and burst-like series, then proposes the strongest frame with a plain-language reason.</dd>
+    <dt>Does Roll upload my photos?</dt>
+    <dd>No. Photo analysis happens on your iPhone. Purchases and Apple install attribution can use the network, but your photos and their analysis are never part of that traffic.</dd>
+    <dt>Can Roll delete the wrong photo automatically?</dt>
+    <dd>No. Roll never auto-deletes. You review every choice, album photos and favourites are protected, and discarded photos remain in Apple's Recently Deleted album for 30 days.</dd>
+    <dt>Is Roll a subscription?</dt>
+    <dd>No. You can try Roll for free and unlock unlimited use with one lifetime purchase. There are no recurring charges.</dd>
+  </dl>
+
+  <h2>Also available</h2>
+  <p>Looking for the same calm, private approach to paperwork? <a href="/kept/">kept organizes, finds and acts on important documents</a> without an account or subscription.</p>
 
   <h2>Legal</h2>
   <ul class="links">
