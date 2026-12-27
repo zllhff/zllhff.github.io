@@ -67,70 +67,50 @@
   </nav>
   <span class="pill">Roll · Integritetspolicy</span>
   <h1>Integritetspolicy</h1>
-  <p class="meta">Senast uppdaterad: 2026-05-22 · Gäller med omedelbar verkan.</p>
+  <p class="meta">Senast uppdaterad: 2026-12-27 · Gäller omedelbart.</p>
 
-  <p><strong>Roll körs helt och hållet på din iPhone.</strong> Appen gör inga nätverksanrop
-  över huvud taget. Vi samlar inte in, skickar inte och lagrar inte dina foton eller några
-  uppgifter om dig — och vi har ingen åtkomst till dem.</p>
+  <p><strong>Dina bilder stannar på din enhet.</strong> Roll analyserar dem på din iPhone eller iPad. Varken bilderna eller det Roll får veta om dem skickas till oss eller någon annan. Det finns inget konto och vi har inga servrar. Roll går ut på nätet för en enda sak: köp. Vad som skickas då står längre ner.</p>
 
-  <h2>Vilka uppgifter vi samlar in</h2>
-  <p><strong>Inga.</strong> Roll har inga servrar, ingen analys, ingen kraschrapportering,
-  inga annons-ID:n och ingen användningstelemetri. Det finns inget Roll-konto, eftersom Roll
-  inte ens har något begrepp om "användare".</p>
-
-  <h2>Vilka uppgifter vi skickar till tredje part</h2>
-  <p><strong>Inga.</strong> Den enda signal som någonsin lämnar din enhet är den anonyma
-  MetricKit-sammanställning som Apple aggregerar från alla iOS-appar — vi tar aldrig del av
-  den.</p>
-
-  <h2>Vad som finns kvar på din enhet</h2>
+  <h2>Vad som stannar på din enhet</h2>
   <ul>
-    <li>Ett index över bildegenskaper som Apples Vision-ramverk beräknar lokalt (skärpa,
-    ansikten, embeddings). Aldrig själva fotot, aldrig miniatyrer.</li>
-    <li>Din åtgärdshistorik (vilka uppsättningar du har granskat, behållit eller kastat).
-    Driver loggen "Nyligen kastade" i appen.</li>
-    <li>Aktivitetslogg — sessionsvisa sammanställningar som du kan se under
-    <em>Inställningar → Integritet och data → Aktivitetslogg</em>. Innehåller endast totala
-    antal och lämnar aldrig enheten.</li>
-    <li>Dina inställningar (standard-Keep-N, tema osv.) i iOS standardlagring.</li>
+    <li>Det Roll läser ut av dina bilder: skärpa, exponering, ansikten (till exempel om ögonen är öppna), hur lika två bilder är, vilken sorts bild det är, om den innehåller text, datum och plats. Aldrig en kopia av bilden och aldrig själva texten.</li>
+    <li>Dina beslut: vilka bilder du har behållit, lagt undan eller satt på listan för att släppa.</li>
+    <li>Aktivitetsloggen, bara med totalsummor.</li>
+    <li>Dina inställningar.</li>
   </ul>
-  <p>Allt ovanstående kan raderas när som helst via <em>Inställningar → Återställ Roll</em>.</p>
+  <p><em>Inställningar → Återställ Roll</em> raderar det Roll har sparat om dina bilder och dina beslut. Kvar blir bara antalet gratisbilder du redan har använt. Raderar du appen försvinner allt från enheten. Om du säkerhetskopierar enheten ingår Rolls data i kopian. Det är en sak mellan dig och Apple.</p>
 
-  <h2>Åtkomst till bildbiblioteket</h2>
-  <p>Roll använder Apples <strong>PhotoKit</strong> med de behörigheter du beviljar vid första
-  starten. <em>Begränsad åtkomst</em> är det rekommenderade valet — Roll ser bara de foton du
-  uttryckligen har valt. Du kan ändra detta när som helst under <em>iPhone-inställningar →
-  Roll → Bilder</em>.</p>
+  <h2>Åtkomst till dina bilder</h2>
+  <p>Roll använder Apples <strong>PhotoKit</strong> med den behörighet du ger. Med full åtkomst kan Roll sortera och radera. Delar du bara utvalda bilder kan Roll sortera, men inte radera. Du bekräftar varje radering i en dialogruta från iOS. Finns en bild bara i dina iCloud-bilder hämtar iOS den från din iCloud så att Roll kan visa den. Du kan ändra åtkomsten när som helst i <em>iOS-inställningar → Appar → Roll → Bilder</em>.</p>
 
-  <h2>Köp i appen</h2>
-  <p>Roll erbjuder två köpalternativ: ett engångsköp (Lifetime) och en veckoprenumeration.
-  Båda hanteras helt av Apples StoreKit — vi får inga betalnings- eller identitetsuppgifter.
-  Prenumerationen förnyas automatiskt tills den sägs upp i iPhone-inställningar → Apple-ID →
-  Prenumerationer.</p>
+  <h2>Apple Intelligence</h2>
+  <p>På enheter med Apple Intelligence frågar Roll Apples modell vad en enskild bild var till för, till exempel en biljett eller ett kvitto. Allt sker på din enhet. Roll sparar bara det korta svaret, också på din enhet. Du stänger av det i <em>Inställningar → Åtkomst till bilder → Använd Apple Intelligence</em>.</p>
+
+  <h2>Vad som skickas: köp</h2>
+  <p>Apple sköter betalningen. Vi ser aldrig ditt namn, din e-postadress, ditt Apple-konto eller dina betalningsuppgifter. För att kontrollera köp, låsa upp Pro och återställa det senare använder Roll <strong>RevenueCat</strong> (RevenueCat, Inc., USA). Appen kontaktar RevenueCat när den startar, även om du aldrig köper något. RevenueCat får:</p>
+  <ul>
+    <li>en <strong>slumpmässig identifierare</strong> som skapas på din enhet. Inget namn, ingen e-post, inget annons-ID</li>
+    <li>din <strong>köphistorik i Roll</strong>: produkt, tidpunkt, återbetalning och förnyelse av en befintlig prenumeration</li>
+    <li>att <strong>Pro-sidan har visats</strong></li>
+    <li>en <strong>attributionstoken från Apple</strong>. Den berättar om en annons i App Store ledde till nedladdningen och vilken kampanj det var. Den säger inte vem du är</li>
+    <li><strong>tekniska uppgifter</strong> om anslutningen: appversion, iOS-version, enhetstyp, språk och region samt IP-adressen, som ett land härleds ur</li>
+  </ul>
+  <p>Vi använder detta för att ge dig det du har köpt och för att se, totalt sett, hur många som ser Pro-sidan och köper. Där finns aldrig något om dina bilder eller dina beslut.</p>
+  <p>Rättslig grund: art. 6.1 b GDPR för hantering av köp, art. 6.1 f GDPR för totalsummorna och annonsattributionen (vårt intresse: att veta om appen och annonserna bär sig). RevenueCat behandlar uppgifterna på vårt uppdrag, även i USA. Läs mer i integritetspolicyn för <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat</a> och <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a>.</p>
+
+  <h2>Vad som inte finns</h2>
+  <p>Inget konto, inget eget moln, inga annonser i appen, ingen spårning mellan appar eller webbplatser, ingen försäljning eller delning av personuppgifter.</p>
+
+  <h2>Radering och dina rättigheter</h2>
+  <p>Köpuppgifterna sparas så länge de behövs för ditt köp och för lagstadgade lagringstider. Du har rätt till tillgång, rättelse, radering, begränsning, invändning och dataportabilitet, och du kan klaga hos en dataskyddsmyndighet. Eftersom vi inte vet vem du är ber vi dig ange ordernumret från Apples kvitto när du skriver till <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
 
   <h2>Barn</h2>
-  <p>Roll riktar sig inte till barn och samlar inte in några uppgifter alls — inklusive
-  uppgifter om barn.</p>
+  <p>Roll riktar sig inte till barn under 13 år.</p>
 
-  <h2>Så här verifierar du det</h2>
-  <p>Slå på flygplansläget och använd Roll som vanligt. Alla funktioner fortsätter att fungera.
-  Det är det enklaste och mest tillförlitliga beviset på att Roll aldrig kommunicerar över
-  nätverket.</p>
+  <h2>Ändringar i policyn</h2>
+  <p>Om policyn ändras publiceras den nya versionen här med nytt datum.</p>
 
-  <h2>Regionspecifik information</h2>
-  <h3>EU (GDPR)</h3>
-  <p>Roll behandlar inga personuppgifter eftersom appen aldrig tar emot några. Du har per
-  definition alla rättigheter enligt GDPR (tillgång, radering, dataportabilitet) — uppgifterna
-  finns på din enhet och du kontrollerar dem direkt.</p>
-  <h3>Kalifornien (CCPA / CPRA)</h3>
-  <p>Roll säljer eller delar inte personlig information. Det finns ingen opt-out eftersom det
-  inte finns några uppgifter att sälja.</p>
-
-  <h2>Ändringar av denna policy</h2>
-  <p>Om Roll någonsin ändrar vad som samlas in eller överförs kommer denna policy att
-  uppdateras och ett meddelande visas i appen innan ändringen träder i kraft.</p>
-
-  <h2>Kontakt</h2>
-  <p>Integritetsfrågor: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a></p>
+  <h2>Personuppgiftsansvarig och kontakt</h2>
+  <p>Jan Zellerhoff, adress i <a href="impressum.html">Impressum</a>, <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
 </body>
 </html>

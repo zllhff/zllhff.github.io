@@ -67,66 +67,50 @@
   </nav>
   <span class="pill">Roll · Politique de confidentialité</span>
   <h1>Politique de confidentialité</h1>
-  <p class="meta">Dernière mise à jour : 2026-05-22 · Applicable immédiatement.</p>
+  <p class="meta">Dernière mise à jour : 2026-12-27 · En vigueur immédiatement.</p>
 
-  <p><strong>Roll fonctionne entièrement sur votre iPhone.</strong> Aucun appel réseau n'est
-  effectué. Nous ne collectons, n'envoyons, ne stockons ni n'avons accès à vos photos ou à
-  toute donnée vous concernant.</p>
-
-  <h2>Quelles données nous collectons</h2>
-  <p><strong>Aucune.</strong> Roll n'a pas de serveurs, ni d'analytics, ni de rapports de crash,
-  ni d'identifiants publicitaires, ni de télémétrie d'usage. Il n'y a pas de compte Roll parce
-  que Roll n'a pas la notion d'« utilisateur ».</p>
-
-  <h2>Quelles données nous envoyons à des tiers</h2>
-  <p><strong>Aucune.</strong> Le seul signal qui quitte votre appareil est le résumé anonyme de
-  MetricKit qu'Apple agrège pour chaque app iOS — nous ne le recevons jamais.</p>
+  <p><strong>Vos photos restent sur votre appareil.</strong> Roll les analyse sur votre iPhone ou votre iPad. Ni vos photos ni ce que Roll apprend à leur sujet ne nous sont envoyés, ni à qui que ce soit d'autre. Il n'y a pas de compte et nous n'avons pas de serveurs. Roll se connecte à Internet pour une seule chose : les achats. Ce qui est envoyé pour cela est détaillé plus bas.</p>
 
   <h2>Ce qui reste sur votre appareil</h2>
   <ul>
-    <li>Un index de caractéristiques visuelles calculé localement avec le framework Vision
-    d'Apple (netteté, visages, embeddings). Jamais la photo elle-même, jamais les vignettes.</li>
-    <li>Votre historique d'actions (quels sets vous avez révisés, gardés ou écartés). Alimente
-    le journal « Récemment écartées ».</li>
-    <li>Journal d'activité — agrégats par session consultables dans <em>Réglages →
-    Confidentialité et données → Journal d'activité</em>. Uniquement des totaux, jamais
-    transmis hors de l'appareil.</li>
-    <li>Vos réglages (Keep-N par défaut, thème, etc.) dans le stockage standard iOS.</li>
+    <li>Ce que Roll lit dans vos photos : netteté, exposition, visages (par exemple si les yeux sont ouverts), ressemblance entre deux photos, type d'image, présence de texte, date et lieu. Jamais une copie de la photo, jamais le texte lui-même.</li>
+    <li>Vos décisions : quelles photos vous avez gardées, mises de côté ou placées dans la liste à laisser partir.</li>
+    <li>Le journal d'activité, avec des totaux uniquement.</li>
+    <li>Vos réglages.</li>
   </ul>
-  <p>Tout ce qui précède peut être effacé à tout moment via <em>Réglages → Réinitialiser
-  Roll</em>.</p>
+  <p><em>Réglages → Réinitialiser Roll</em> efface ce que Roll a enregistré sur vos photos et vos décisions. Seul reste le nombre de photos gratuites déjà utilisées. Supprimer l'app efface tout de l'appareil. Si vous sauvegardez votre appareil, les données de Roll font partie de cette sauvegarde. Cela reste entre vous et Apple.</p>
 
-  <h2>Accès à la photothèque</h2>
-  <p>Roll utilise <strong>PhotoKit</strong> d'Apple avec les autorisations que vous accordez au
-  premier lancement. L'<em>accès limité</em> est l'option recommandée — Roll ne verra que les
-  photos que vous sélectionnez explicitement. Vous pouvez le modifier à tout moment dans
-  <em>Réglages iPhone → Roll → Photos</em>.</p>
+  <h2>Accès à vos photos</h2>
+  <p>Roll utilise <strong>PhotoKit</strong> d'Apple avec l'autorisation que vous donnez. Avec l'accès complet, Roll peut trier et supprimer. Si vous ne partagez qu'une sélection de photos, il peut trier, mais pas supprimer. Vous confirmez chaque suppression dans une fenêtre d'iOS. Si une photo se trouve uniquement dans vos Photos iCloud, iOS la télécharge depuis votre iCloud pour que Roll puisse l'afficher. Vous pouvez modifier l'accès à tout moment dans <em>Réglages iOS → Apps → Roll → Photos</em>.</p>
 
-  <h2>Achats intégrés</h2>
-  <p>Roll propose deux options d'achat : un achat unique Lifetime et un abonnement
-  hebdomadaire. Les deux sont entièrement gérés par StoreKit d'Apple — nous ne recevons aucune
-  donnée de paiement ni d'identité. L'abonnement se renouvelle automatiquement jusqu'à sa
-  résiliation dans Réglages iPhone → Identifiant Apple → Abonnements.</p>
+  <h2>Apple Intelligence</h2>
+  <p>Sur les appareils dotés d'Apple Intelligence, Roll demande au modèle d'Apple à quoi servait une photo isolée, par exemple un billet ou un reçu. Tout se passe sur votre appareil. Roll n'enregistre que la réponse courte, elle aussi sur votre appareil. Vous pouvez désactiver cette fonction dans <em>Réglages → Accès aux photos → Utiliser Apple Intelligence</em>.</p>
+
+  <h2>Ce qui est envoyé : les achats</h2>
+  <p>Apple gère le paiement. Nous ne voyons jamais votre nom, votre adresse e-mail, votre compte Apple ni vos données de paiement. Pour vérifier les achats, activer Pro et le restaurer plus tard, Roll utilise <strong>RevenueCat</strong> (RevenueCat, Inc., États-Unis). L'app contacte RevenueCat à son lancement, même si vous n'achetez jamais rien. RevenueCat reçoit :</p>
+  <ul>
+    <li>un <strong>identifiant aléatoire</strong> créé sur votre appareil. Pas de nom, pas d'e-mail, pas d'identifiant publicitaire</li>
+    <li>votre <strong>historique d'achats dans Roll</strong> : produit, date et heure, remboursement et renouvellement d'un abonnement existant</li>
+    <li>le fait que <strong>la page Pro a été affichée</strong></li>
+    <li>un <strong>jeton d'attribution d'Apple</strong>. Il nous indique si une publicité dans l'App Store a conduit au téléchargement et de quelle campagne il s'agissait. Il ne dit pas qui vous êtes</li>
+    <li>des <strong>informations techniques</strong> sur la connexion : version de l'app, version d'iOS, type d'appareil, langue et région, ainsi que l'adresse IP, dont un pays est déduit</li>
+  </ul>
+  <p>Nous nous en servons pour vous fournir ce que vous avez acheté et pour voir, au total, combien de personnes consultent la page Pro et achètent. Rien sur vos photos ni sur vos décisions n'y figure jamais.</p>
+  <p>Base juridique : art. 6, par. 1, point b) du RGPD pour le traitement des achats ; art. 6, par. 1, point f) du RGPD pour les totaux et l'attribution des publicités (notre intérêt : savoir si l'app et ses publicités sont rentables). RevenueCat traite les données pour notre compte, y compris aux États-Unis. Plus d'informations dans les politiques de confidentialité de <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat</a> et d'<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a>.</p>
+
+  <h2>Ce qu'il n'y a pas</h2>
+  <p>Pas de compte, pas de cloud à nous, pas de publicité dans l'app, pas de suivi entre apps ou sites web, pas de vente ni de partage d'informations personnelles.</p>
+
+  <h2>Suppression et vos droits</h2>
+  <p>Nous conservons les données d'achat aussi longtemps que votre achat et les délais légaux de conservation l'exigent. Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité, et vous pouvez introduire une réclamation auprès d'une autorité de protection des données. Comme nous ne savons pas qui vous êtes, merci d'indiquer le numéro de commande figurant sur le reçu d'Apple lorsque vous écrivez à <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
 
   <h2>Enfants</h2>
-  <p>Roll ne cible pas les enfants et ne collecte aucune donnée — y compris les données
-  d'enfants.</p>
-
-  <h2>Comment vérifier</h2>
-  <p>Activez le Mode Avion et utilisez Roll normalement. Toutes les fonctions marchent. C'est
-  la preuve la plus simple et la plus fiable que Roll ne communique jamais via le réseau.</p>
-
-  <h2>RGPD (UE)</h2>
-  <p>Roll ne traite pas de données personnelles parce qu'il n'en reçoit jamais. Vous disposez
-  par définition de tous les droits RGPD (accès, suppression, portabilité) — les données
-  vivent sur votre appareil et vous en avez le contrôle direct.</p>
+  <p>Roll ne s'adresse pas aux enfants de moins de 13 ans.</p>
 
   <h2>Modifications de cette politique</h2>
-  <p>Si Roll change un jour ce qu'il collecte ou transmet, cette politique sera mise à jour et
-  une notification apparaîtra dans l'app avant que le changement entre en vigueur.</p>
+  <p>Si cette politique change, la nouvelle version paraîtra ici avec une nouvelle date.</p>
 
-  <h2>Contact</h2>
-  <p>Questions sur la confidentialité :
-  <a href="mailto:ahoi@sent.com">ahoi@sent.com</a></p>
+  <h2>Responsable et contact</h2>
+  <p>Jan Zellerhoff, adresse dans l'<a href="impressum.html">Impressum</a>, <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
 </body>
 </html>

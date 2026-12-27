@@ -67,68 +67,50 @@
   </nav>
   <span class="pill">Roll · Política de Privacidade</span>
   <h1>Política de Privacidade</h1>
-  <p class="meta">Última atualização: 2026-05-22 · Em vigor imediatamente.</p>
+  <p class="meta">Última atualização: 2026-12-27 · Em vigor imediatamente.</p>
 
-  <p><strong>O Roll funciona inteiramente no seu iPhone.</strong> Ele não faz nenhuma chamada
-  de rede. Não coletamos, enviamos nem armazenamos suas fotos ou qualquer dado sobre você — e
-  não temos acesso a nada disso.</p>
+  <p><strong>Suas fotos ficam no seu dispositivo.</strong> O Roll as analisa no seu iPhone ou iPad. Nem suas fotos nem o que o Roll descobre sobre elas são enviados a nós ou a qualquer outra pessoa. Não há conta e não temos servidores. O Roll se conecta à internet para uma coisa só: compras. O que é enviado para isso está descrito mais abaixo.</p>
 
-  <h2>Quais dados coletamos</h2>
-  <p><strong>Nenhum.</strong> O Roll não tem servidores, analytics, relatórios de falhas, IDs
-  de publicidade nem telemetria de uso. Não existe conta Roll, porque o Roll nem sequer tem o
-  conceito de "usuário".</p>
-
-  <h2>Quais dados enviamos a terceiros</h2>
-  <p><strong>Nenhum.</strong> O único sinal que sai do seu aparelho é o resumo anônimo do
-  MetricKit que a Apple agrega de todos os apps iOS — nós nunca o recebemos.</p>
-
-  <h2>O que fica no seu aparelho</h2>
+  <h2>O que fica no seu dispositivo</h2>
   <ul>
-    <li>Um índice de características visuais calculado localmente pelo framework Vision da
-    Apple (nitidez, rostos, embeddings). Nunca a foto em si, nunca miniaturas.</li>
-    <li>Seu histórico de ações (quais conjuntos você revisou, manteve ou descartou). Alimenta
-    o registro "Descartadas recentemente" no app.</li>
-    <li>Registro de atividades — agregados por sessão que você pode consultar em
-    <em>Ajustes → Privacidade e dados → Registro de atividades</em>. Contém apenas contagens
-    totais e nunca sai do aparelho.</li>
-    <li>Suas configurações (Keep-N padrão, tema etc.) no armazenamento padrão do iOS.</li>
+    <li>O que o Roll lê nas suas fotos: nitidez, exposição, rostos (por exemplo, se os olhos estão abertos), o quanto duas fotos se parecem, que tipo de imagem é, se há texto, a data e o local. Nunca uma cópia da foto e nunca o texto em si.</li>
+    <li>Suas decisões: quais fotos você manteve, separou ou colocou na lista para soltar.</li>
+    <li>O registro de atividades, só com totais.</li>
+    <li>Seus ajustes.</li>
   </ul>
-  <p>Tudo isso pode ser apagado a qualquer momento em <em>Ajustes → Redefinir Roll</em>.</p>
+  <p><em>Ajustes → Redefinir o Roll</em> apaga o que o Roll guardou sobre suas fotos e suas decisões. Fica apenas a contagem de fotos gratuitas já usadas. Apagar o app remove tudo do dispositivo. Se você faz backup do dispositivo, os dados do Roll fazem parte dele. Isso fica entre você e a Apple.</p>
 
-  <h2>Acesso à fototeca</h2>
-  <p>O Roll usa o <strong>PhotoKit</strong> da Apple com as permissões que você concede na
-  primeira abertura. O <em>Acesso limitado</em> é a opção recomendada — o Roll só vê as fotos
-  que você selecionar explicitamente. Você pode mudar isso a qualquer momento em <em>Ajustes
-  do iPhone → Roll → Fotos</em>.</p>
+  <h2>Acesso às suas fotos</h2>
+  <p>O Roll usa o <strong>PhotoKit</strong> da Apple com a permissão que você concede. Com acesso total, o Roll pode organizar e apagar. Se você compartilhar só algumas fotos, ele pode organizar, mas não apagar. Você confirma cada exclusão em um aviso do iOS. Se uma foto estiver só nas suas Fotos do iCloud, o iOS a baixa do seu iCloud para que o Roll possa mostrá-la. Você pode mudar o acesso quando quiser em <em>Ajustes do iOS → Apps → Roll → Fotos</em>.</p>
 
-  <h2>Compras no app</h2>
-  <p>O Roll oferece duas opções de compra: uma compra única Lifetime e uma assinatura semanal.
-  Ambas são processadas inteiramente pelo StoreKit da Apple — não recebemos nenhum dado de
-  pagamento ou identidade. A assinatura é renovada automaticamente até ser cancelada em
-  Ajustes do iPhone → ID Apple → Assinaturas.</p>
+  <h2>Apple Intelligence</h2>
+  <p>Em dispositivos com a Apple Intelligence, o Roll pergunta ao modelo da Apple para que servia uma foto avulsa, por exemplo um ingresso ou um recibo. Tudo acontece no seu dispositivo. O Roll guarda só a resposta curta, também no seu dispositivo. Você pode desativar em <em>Ajustes → Acesso às fotos → Usar a Apple Intelligence</em>.</p>
+
+  <h2>O que é enviado: compras</h2>
+  <p>A Apple cuida do pagamento. Nunca vemos seu nome, seu e-mail, sua Conta Apple nem seus dados de pagamento. Para verificar compras, liberar o Pro e restaurá-lo depois, o Roll usa o <strong>RevenueCat</strong> (RevenueCat, Inc., EUA). O app se conecta ao RevenueCat ao abrir, mesmo que você nunca compre nada. O RevenueCat recebe:</p>
+  <ul>
+    <li>um <strong>identificador aleatório</strong> criado no seu dispositivo. Sem nome, sem e-mail, sem ID de publicidade</li>
+    <li>seu <strong>histórico de compras no Roll</strong>: produto, horário, reembolso e a renovação de uma assinatura existente</li>
+    <li>o fato de que <strong>a página do Pro foi exibida</strong></li>
+    <li>um <strong>token de atribuição da Apple</strong>. Ele nos diz se um anúncio na App Store levou ao download e de qual campanha era. Não diz quem você é</li>
+    <li><strong>dados técnicos</strong> da conexão: versão do app, versão do iOS, tipo de dispositivo, idioma e região, e o endereço IP, do qual se deduz um país</li>
+  </ul>
+  <p>Usamos isso para entregar o que você comprou e para ver, no total, quantas pessoas veem a página do Pro e compram. Nada sobre suas fotos ou suas decisões é incluído.</p>
+  <p>Base legal: art. 6(1)(b) do GDPR para o processamento das compras, art. 6(1)(f) do GDPR para os totais e a atribuição de anúncios (nosso interesse: saber se o app e os anúncios se pagam). O RevenueCat trata os dados em nosso nome, inclusive nos EUA. Saiba mais nas políticas de privacidade do <a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener">RevenueCat</a> e da <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple</a>.</p>
+
+  <h2>O que não existe</h2>
+  <p>Nenhuma conta, nenhuma nuvem própria, nenhum anúncio no app, nenhum rastreamento entre apps ou sites, nenhuma venda ou compartilhamento de informações pessoais.</p>
+
+  <h2>Exclusão e seus direitos</h2>
+  <p>Guardamos os dados de compra enquanto forem necessários para a sua compra e para os prazos legais de retenção. Você tem direito de acesso, retificação, exclusão, limitação, oposição e portabilidade dos dados, e pode reclamar a uma autoridade de proteção de dados. Como não sabemos quem você é, informe o número do pedido que consta no recibo da Apple ao escrever para <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
 
   <h2>Crianças</h2>
-  <p>O Roll não é direcionado a crianças e não coleta nenhum dado — incluindo dados de
-  crianças.</p>
-
-  <h2>Como verificar</h2>
-  <p>Ative o Modo Avião e use o Roll normalmente. Todos os recursos continuam funcionando. É a
-  prova mais simples e confiável de que o Roll nunca se comunica pela rede.</p>
-
-  <h2>Avisos regionais</h2>
-  <h3>UE (GDPR)</h3>
-  <p>O Roll não trata dados pessoais porque nunca os recebe. Você tem, por definição, todos os
-  direitos previstos no GDPR (acesso, exclusão, portabilidade) — os dados ficam no seu aparelho
-  e você os controla diretamente.</p>
-  <h3>Califórnia (CCPA / CPRA)</h3>
-  <p>O Roll não vende nem compartilha informações pessoais. Não há opt-out porque não há dados
-  para vender.</p>
+  <p>O Roll não é destinado a crianças menores de 13 anos.</p>
 
   <h2>Alterações nesta política</h2>
-  <p>Se o Roll algum dia mudar o que coleta ou transmite, esta política será atualizada e um
-  aviso aparecerá dentro do app antes que a mudança entre em vigor.</p>
+  <p>Se esta política mudar, a nova versão aparecerá aqui com uma nova data.</p>
 
-  <h2>Contato</h2>
-  <p>Dúvidas sobre privacidade: <a href="mailto:ahoi@sent.com">ahoi@sent.com</a></p>
+  <h2>Responsável e contato</h2>
+  <p>Jan Zellerhoff, endereço no <a href="impressum.html">Impressum</a>, <a href="mailto:ahoi@sent.com">ahoi@sent.com</a>.</p>
 </body>
 </html>
