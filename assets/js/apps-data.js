@@ -314,27 +314,27 @@ export const APPS = [
       font: "Georgia, 'Iowan Old Style', serif",
     },
     tagline: {
-      de: 'Brich den Autopilot. Persönliche Achtsamkeit für iOS.',
-      en: 'Break the autopilot. Personal awareness for iOS.',
+      de: 'Stopp deinen Autopiloten. Eine Frage, zehn Sekunden.',
+      en: 'Stop your autopilot. One question, ten seconds.',
     },
     philosophy: {
-      de: 'shin. Ist ein ruhiger Begleiter, der zeigt, wie du wirklich durch deine Tage gehst, statt im Autopilot zu laufen. Es gibt keinen Punktestand und nichts vorzuspielen. Es spiegelt einfach deine Muster zurück.',
-      en: 'shin. Is a quiet companion for noticing how you actually move through your days, instead of running on autopilot. There is no score to chase and nothing to perform for. It simply reflects your patterns back to you.',
+      de: 'shin. unterbricht dich ein paar Mal am Tag, in einer Minute, die du nicht wählst, mit einer Frage. Du hältst zehn Sekunden an, antwortest im Stillen und versiegelst sie. Kein Punktestand, kein Tagebuch.',
+      en: 'shin. interrupts you a few times a day, at a minute you don’t choose, with one question. You stop for ten seconds, answer in silence and seal it. No score, no journal.',
     },
     benefit: {
-      de: 'Erkenne Muster in deinem Alltag und durchbrich die, die dir nicht guttun. Alles bleibt auf deinem Gerät. Keine Accounts, keine Analyse, keine Cloud.',
-      en: "Notice the patterns in your days and break the ones that don't serve you. Everything stays on your device. No accounts, no analytics, no cloud.",
+      de: 'Zehn Sekunden, in denen du merkst, was du gerade tust. Was du versiegelst, bleibt auf deinem iPhone. Kein Konto, keine Cloud.',
+      en: 'Ten seconds in which you notice what you are doing. What you seal stays on your iPhone. No account, no cloud.',
     },
     features: {
       de: [
-        'Ein täglicher Impuls, per Tap beantwortet',
-        'Optionale tiefere Reflexion bei Bedarf',
-        'Impulse tauchen Wochen später wieder auf',
+        'Ein bis acht Fragen am Tag, die Minute wählt shin.',
+        'Versiegeln in der App, in der Mitteilung oder auf der Apple Watch',
+        'Lektionen, Mutproben und Briefe hinter den Fragen',
       ],
       en: [
-        'One daily prompt, answered with a tap',
-        'Optional deeper reflection when you want it',
-        'Prompts resurface weeks later to revisit',
+        'One to eight questions a day, shin. picks the minute',
+        'Seal in the app, in the notification or on Apple Watch',
+        'Lessons, dares and letters behind the questions',
       ],
     },
     screenshots: {
@@ -346,7 +346,6 @@ export const APPS = [
         'assets/screenshots/shin/de/5.jpg',
         'assets/screenshots/shin/de/6.jpg',
         'assets/screenshots/shin/de/7.jpg',
-        'assets/screenshots/shin/de/8.jpg',
       ],
       en: [
         'assets/screenshots/shin/en/1.jpg',
@@ -356,7 +355,6 @@ export const APPS = [
         'assets/screenshots/shin/en/5.jpg',
         'assets/screenshots/shin/en/6.jpg',
         'assets/screenshots/shin/en/7.jpg',
-        'assets/screenshots/shin/en/8.jpg',
       ],
     },
     pageUrl: 'shin/',

@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://zllhff.github.io/shin/</loc>
-    <lastmod>2026-09-05</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -123,7 +123,13 @@
   </url>
   <url>
     <loc>https://zllhff.github.io/shin/privacy.html</loc>
-    <lastmod>2026-09-05</lastmod>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://zllhff.github.io/shin/privacy-de.html</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
